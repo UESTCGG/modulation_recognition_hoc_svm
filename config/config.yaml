@@ -1,0 +1,86 @@
+# ============================================================
+# HOC + SVM 调制识别 —— 配置文件
+# ============================================================
+
+data:
+  path: "E:\\datasets\\GOLD_XYZ_OSC.0001_1024.hdf5"
+  modulation_types:
+    - "OOK"
+    - "4ASK"
+    - "8ASK"
+    - "BPSK"
+    - "QPSK"
+    - "8PSK"
+    - "16APSK"
+    - "32PSK"
+    - "32APSK"
+    - "64APSK"
+    - "128APSK"
+    - "16QAM"
+    - "32QAM"
+    - "64QAM"
+    - "128QAM"
+    - "256QAM"
+    - "AM-SSB-WC"
+    - "AM-SSB-SC"
+    - "AM-DSB-WC"
+    - "AM-DSB-SC"
+    - "FM"
+    - "GMSK"
+    - "OQPSK"
+  snr_range: [16, 24]
+  test_size: 0.2
+  val_size: 0.1
+  normalize: true
+  max_length: 1024
+
+
+features:
+  # HOC 特征提取参数
+  normalize_cumulants: true   # 是否用 C21 归一化累积量（消除幅度影响）
+  include_ratios: true        # 是否包含累积量比值特征
+
+  # 星座图特征提取参数
+  # 注意：constellation.enabled 默认开启，此时特征向量由 HOC + 星座图特征拼接而成
+  constellation:
+    enabled: true        # 是否启用星座图特征（开启后拼接 HOC + 星座图特征）
+    amplitude_bins: 20   # 幅度直方图 bin 数
+    phase_bins: 16       # 相位直方图 bin 数
+
+  # 谱特征提取参数
+  spectral:
+    enabled: true        # 是否启用谱特征
+    n_fft: 256           # FFT 点数
+
+  # 瞬时特征提取参数
+  instantaneous:
+    enabled: true        # 是否启用瞬时特征
+
+  # 包络特征提取参数（FM vs AM 区分）
+  envelope:
+    enabled: true               # 是否启用包络特征
+    fm_detection_threshold: 0.08 # 包络标准差阈值，低于此判定为FM
+
+
+model:
+  # SVM 参数
+  kernel: "rbf"            # 核函数（推荐 rbf）
+  class_weight: "balanced" # 类别权重（自动平衡）
+  random_state: 42         # 随机种子
+
+
+training:
+  # 训练参数
+  use_grid_search: true  # 是否执行 GridSearchCV 自动调参
+  cv_folds: 5            # 交叉验证折数
+
+  # GridSearchCV 搜索空间
+  param_grid:
+    C: [0.1, 1.0, 10, 100]
+    gamma: ["scale", "auto", 0.01, 0.1, 1.0]
+
+
+output:
+  # 输出目录
+  model_dir: "./models"
+  result_dir: "./results"

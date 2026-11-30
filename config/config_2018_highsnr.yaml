@@ -1,0 +1,43 @@
+# RML2018 高 SNR 快速测试配置
+data:
+  path: "E:\\datasets\\GOLD_XYZ_OSC.0001_1024.hdf5"
+  modulation_types:
+    - "BPSK"
+    - "8PSK"
+    - "QPSK"
+    - "16QAM"
+    - "64QAM"
+  snr_range: [20, 30]
+  test_size: 0.2
+  val_size: 0.1
+  normalize: true
+  max_length: 1024
+
+features:
+  normalize_cumulants: true
+  include_ratios: true
+  constellation:
+    enabled: true
+    amplitude_bins: 20
+    phase_bins: 16
+  spectral:
+    enabled: true
+    n_fft: 1024
+  instantaneous:
+    enabled: true
+
+model:
+  kernel: rbf
+  class_weight: balanced
+  random_state: 42
+
+training:
+  use_grid_search: true
+  cv_folds: 5
+  param_grid:
+    C: [0.1, 1.0, 10, 100]
+    gamma: ["scale", "auto", 0.01, 0.1, 1.0]
+
+output:
+  model_dir: "./models"
+  result_dir: "./results"

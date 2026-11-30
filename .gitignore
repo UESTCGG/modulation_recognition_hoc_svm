@@ -1,0 +1,63 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+*.egg
+
+# 环境
+.venv/
+venv/
+env/
+ENV/
+.conda/
+*.whl
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 数据文件（大文件不上传）
+data/*.hdf5
+data/*.h5
+data/*.mat
+data/raw/
+data/processed/
+
+# 模型文件
+models/*.joblib
+models/*.pkl
+models/*.h5
+
+# 结果文件
+results/*.csv
+results/*.png
+results/*.pdf
+results/*.html
+
+# 日志
+*.log
+logs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 临时文件
+tempfile/
+
+
+# 数据集（大文件）
+data/*.parquet
+
+# 备份文件
+*.bak

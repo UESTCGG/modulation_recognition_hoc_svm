@@ -1,0 +1,101 @@
+# ============================================================
+# 12类调制识别 — 配置文件
+# 目标类型：AM, FM, BPSK, ASK, 2FSK, 4FSK, MSK, GMSK, QPSK, 8PSK, 16QAM, 64QAM
+# ============================================================
+
+data:
+  # 主数据集（RML2018，含AM/FM/BPSK/ASK/GMSK/QPSK/8PSK/16QAM/64QAM）
+  primary_path: "E:\\datasets\\GOLD_XYZ_OSC.0001_1024.hdf5"
+
+  # 补充数据集（含2FSK/4FSK/MSK，新生成的）
+  supplement_path: "E:\\datasets\\RML2018_FSK_MSK_supplement.hdf5"
+
+  # 12 类调制类型（顺序即标签索引）
+  modulation_types:
+    - "AM"
+    - "FM"
+    - "BPSK"
+    - "ASK"
+    - "2FSK"
+    - "4FSK"
+    - "MSK"
+    - "GMSK"
+    - "QPSK"
+    - "8PSK"
+    - "16QAM"
+    - "64QAM"
+
+  # RML2018 子类型 → 12 类标签的映射
+  # AM = AM-SSB-WC + AM-SSB-SC + AM-DSB-WC + AM-DSB-SC
+  # ASK = OOK + 4ASK + 8ASK
+  rml2018_mapping:
+    "AM-SSB-WC": "AM"
+    "AM-SSB-SC": "AM"
+    "AM-DSB-WC": "AM"
+    "AM-DSB-SC": "AM"
+    "FM":        "FM"
+    "BPSK":      "BPSK"
+    "OOK":       "ASK"
+    "4ASK":      "ASK"
+    "8ASK":      "ASK"
+    "GMSK":      "GMSK"
+    "QPSK":      "QPSK"
+    "8PSK":      "8PSK"
+    "16QAM":     "16QAM"
+    "64QAM":     "64QAM"
+
+  # 补充数据的子类型映射（文件名中的顺序：2FSK=0, 4FSK=1, MSK=2）
+  supplement_mapping:
+    0: "2FSK"
+    1: "4FSK"
+    2: "MSK"
+
+  # SNR 筛选
+  snr_range: [-20, 30]
+  test_size: 0.2
+  val_size: 0.1
+  normalize: true
+  random_state: 42
+
+  # 每个 SNR 每类最多加载的样本数（None = 全部 4096）
+  max_samples_per_snr_class: 2000
+
+
+features:
+  normalize_cumulants: true
+  include_ratios: true
+
+  constellation:
+    enabled: true
+    amplitude_bins: 20
+    phase_bins: 16
+
+  spectral:
+    enabled: true
+    n_fft: 256
+
+  instantaneous:
+    enabled: true
+
+  envelope:
+    enabled: true
+    fm_detection_threshold: 0.08
+
+
+model:
+  kernel: "rbf"
+  class_weight: "balanced"
+  random_state: 42
+
+
+training:
+  use_grid_search: true
+  cv_folds: 5
+  param_grid:
+    C: [0.1, 1.0, 10, 100]
+    gamma: ["scale", "auto", 0.01, 0.1, 1.0]
+
+
+output:
+  model_dir: "./models/12class"
+  result_dir: "./results/12class"
