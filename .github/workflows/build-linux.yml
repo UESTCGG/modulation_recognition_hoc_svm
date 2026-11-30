@@ -49,6 +49,45 @@ jobs:
       - name: Build Linux x64 package
         run: python deployment/build_package.py
 
+      - name: Smoke-test Linux shared library
+        run: |
+          python - <<'PY'
+          import ctypes
+          import json
+          import tempfile
+          from pathlib import Path
+
+          import numpy as np
+
+          package = Path("dist/radioml2018-snr10-30")
+          library = ctypes.CDLL(str(package / "libradioml2018_api.so"))
+          library.radioml2018_predict_npy.argtypes = [
+              ctypes.c_char_p, ctypes.c_char_p, ctypes.c_size_t
+          ]
+          library.radioml2018_predict_npy.restype = ctypes.c_int
+          library.radioml2018_last_error.restype = ctypes.c_char_p
+
+          with tempfile.TemporaryDirectory() as temp_dir:
+              input_path = Path(temp_dir) / "smoke-test.npy"
+              iq = np.random.default_rng(42).normal(
+                  size=(2, 1024)
+              ).astype(np.float32)
+              np.save(input_path, iq)
+
+              output = ctypes.create_string_buffer(4096)
+              status = library.radioml2018_predict_npy(
+                  str(input_path).encode("utf-8"),
+                  output,
+                  len(output),
+              )
+              if status != 0:
+                  error = library.radioml2018_last_error().decode("utf-8")
+                  raise RuntimeError(f"Inference failed ({status}): {error}")
+
+              result = json.loads(output.value.decode("utf-8"))
+              assert len(result["modulations"]) == 1
+              print(result)
+
       - name: Upload Linux package
         uses: actions/upload-artifact@v4
         with:
