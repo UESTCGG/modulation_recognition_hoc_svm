@@ -13,7 +13,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from src.classification.hierarchical import RML2018_UNIQUE_TYPES
 from src.classification.radioml2018 import load_radioml2018_classifier
 
 
@@ -35,22 +34,35 @@ def load_iq(path: str) -> np.ndarray:
     return iq
 
 
+def _default_model_path() -> Path:
+    """Locate the single model bundled with the worker."""
+    bundle_root = Path(getattr(sys, "_MEIPASS", PROJECT_ROOT))
+    model_dir = bundle_root / "models"
+    preferred = model_dir / "hierarchical_2018_model.joblib"
+    if preferred.is_file():
+        return preferred
+    candidates = sorted(model_dir.glob("*.joblib"))
+    if len(candidates) == 1:
+        return candidates[0]
+    raise FileNotFoundError(f"未找到唯一的内置模型文件: {model_dir}")
+
+
 def infer_npy(path: str, model_path: Optional[str] = None) -> dict:
     """Run inference for an NPY file and return the public JSON payload."""
     iq = load_iq(path)
     if model_path is None:
-        bundle_root = Path(getattr(sys, "_MEIPASS", PROJECT_ROOT))
-        model_path = os.fspath(bundle_root / "models" / "hierarchical_2018_model.joblib")
+        model_path = os.fspath(_default_model_path())
 
     classifier = load_radioml2018_classifier(model_path)
     indices = classifier.predict(iq)
+    class_names = classifier.modulation_types
     if len(indices) != len(iq):
         raise RuntimeError("分类器返回的预测数量与输入样本数量不一致")
-    if np.any(indices < 0) or np.any(indices >= len(RML2018_UNIQUE_TYPES)):
+    if np.any(indices < 0) or np.any(indices >= len(class_names)):
         raise RuntimeError(f"分类器返回了无效类别索引: {indices.tolist()}")
 
     return {
-        "modulations": [RML2018_UNIQUE_TYPES[int(index)] for index in indices],
+        "modulations": [class_names[int(index)] for index in indices],
     }
 
 

@@ -1,0 +1,105 @@
+name: Build Linux 13-class inference package
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 13class-training
+    paths:
+      - ".github/workflows/build-linux-13class.yml"
+      - "deployment/**"
+      - "src/**"
+
+permissions:
+  contents: read
+
+jobs:
+  linux-x64:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install inference and packaging dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install \
+            numpy==1.26.4 \
+            scipy==1.17.1 \
+            scikit-learn==1.9.0 \
+            joblib==1.5.3
+          python -m pip install -r deployment/requirements-build.txt
+
+      - name: Download the 13-class model release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p models
+          gh release download model-13class-v1 \
+            --repo "$GITHUB_REPOSITORY" \
+            --pattern hierarchical_2018_13class.joblib \
+            --dir models
+
+      - name: Build Linux x64 package
+        run: |
+          python deployment/build_package.py \
+            --model models/hierarchical_2018_13class.joblib \
+            --package-name radioml2018-13class-snr10-30
+
+      - name: Smoke-test Linux shared library
+        run: |
+          python - <<'PY'
+          import ctypes
+          import json
+          import tempfile
+          from pathlib import Path
+
+          import numpy as np
+
+          classes = {
+              "4ASK", "8ASK", "BPSK", "QPSK", "8PSK",
+              "16QAM", "32QAM", "64QAM", "128QAM",
+              "AM-DSB-WC", "FM", "GMSK", "OQPSK",
+          }
+          package = Path("dist/radioml2018-13class-snr10-30")
+          library = ctypes.CDLL(str(package / "libradioml2018_api.so"))
+          library.radioml2018_predict_npy.argtypes = [
+              ctypes.c_char_p, ctypes.c_char_p, ctypes.c_size_t
+          ]
+          library.radioml2018_predict_npy.restype = ctypes.c_int
+          library.radioml2018_last_error.restype = ctypes.c_char_p
+
+          with tempfile.TemporaryDirectory() as temp_dir:
+              input_path = Path(temp_dir) / "smoke-test.npy"
+              iq = np.random.default_rng(42).normal(
+                  size=(2, 1024)
+              ).astype(np.float32)
+              np.save(input_path, iq)
+
+              output = ctypes.create_string_buffer(4096)
+              status = library.radioml2018_predict_npy(
+                  str(input_path).encode("utf-8"),
+                  output,
+                  len(output),
+              )
+              if status != 0:
+                  error = library.radioml2018_last_error().decode("utf-8")
+                  raise RuntimeError(f"Inference failed ({status}): {error}")
+
+              result = json.loads(output.value.decode("utf-8"))
+              assert len(result["modulations"]) == 1
+              assert set(result["modulations"]) <= classes
+              print(result)
+
+      - name: Upload Linux package
+        uses: actions/upload-artifact@v4
+        with:
+          name: radioml2018-13class-snr10-30-linux-x64
+          path: dist/radioml2018-13class-snr10-30-linux-x64.zip
+          if-no-files-found: error
+          retention-days: 30
