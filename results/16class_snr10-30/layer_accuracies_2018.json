@@ -1,0 +1,25 @@
+{
+  "layer_accuracies": {
+    "root": 0.9994318181818181,
+    "analog": 1.0,
+    "am_mods": 1.0,
+    "digital": 0.9998376359798669,
+    "digital_ask": 0.9840909090909091,
+    "digital_psk": 0.8436611711199545,
+    "digital_qam": 0.7072727272727273,
+    "digital_gmsk_oqpsk": 1.0
+  },
+  "overall_accuracy": 0.8657670454545454,
+  "overall_f1": 0.8653630885482924,
+  "training_times": {
+    "root": 376.2191529273987,
+    "analog": 1.664566993713379,
+    "am_mods": 0.6500644683837891,
+    "digital": 230.6388292312622,
+    "digital_ask": 6.722201585769653,
+    "digital_psk": 6.84956169128418,
+    "digital_qam": 27.467579126358032,
+    "digital_gmsk_oqpsk": 2.109675884246826
+  },
+  "total_training_time": 653.587470293045
+}

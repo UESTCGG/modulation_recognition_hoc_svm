@@ -28,19 +28,23 @@ from src.evaluation.metrics import Evaluator
 warnings.filterwarnings('ignore')
 
 DATA_PATH = r"E:\datasets\GOLD_XYZ_OSC.0001_1024.hdf5"
-OUTPUT_DIR = os.path.join(project_root, "results", "hierarchical_2018")
+DEFAULT_OUTPUT_DIR = os.path.join(project_root, "results", "hierarchical_2018")
 DEFAULT_MODEL_PATH = os.path.join(project_root, "models", "hierarchical_2018_model.joblib")
-os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description='RML2018 23类分层 SVM 训练')
+    parser = argparse.ArgumentParser(description='RML2018 分层 SVM 训练')
     parser.add_argument('--snr-min', type=int, default=10,
                         help='最小信噪比 (default: 10)')
     parser.add_argument('--snr-max', type=int, default=30,
                         help='最大信噪比 (default: 30)')
     parser.add_argument('--max-samples', type=int, default=200,
                         help='每个 SNR 每类最多样本数 (default: 200)')
+    parser.add_argument('--exclude-modulations', nargs='+',
+                        choices=RML2018_UNIQUE_TYPES, default=[],
+                        help='从训练中排除的调制类型')
+    parser.add_argument('--output-dir', type=str, default=DEFAULT_OUTPUT_DIR,
+                        help='评估结果输出目录')
     parser.add_argument('--no-grid-search', action='store_true',
                         help='跳过 GridSearchCV')
     parser.add_argument('--quick', action='store_true',
@@ -56,14 +60,23 @@ def parse_args():
 
 def main():
     args = parse_args()
+    output_dir = os.path.abspath(args.output_dir)
 
     print("=" * 70)
-    print("  RML2018 23类分层 SVM 调制识别训练")
+    print("  RML2018 分层 SVM 调制识别训练")
     print("=" * 70)
 
     # ---- 1. 数据加载 ----
-    modulation_types = RML2018_UNIQUE_TYPES
+    excluded_modulations = set(args.exclude_modulations)
+    modulation_types = [
+        mod for mod in RML2018_UNIQUE_TYPES
+        if mod not in excluded_modulations
+    ]
+    if len(modulation_types) < 2:
+        raise ValueError("排除后必须至少保留两种调制类型")
     n_classes = len(modulation_types)
+    if excluded_modulations:
+        print(f"  排除调制类型: {', '.join(args.exclude_modulations)}")
 
     if args.quick:
         snr_list = list(range(16, 26, 2))  # 16,18,20,22,24
@@ -97,7 +110,7 @@ def main():
         print(f"  [{name}] 已注册")
 
     # ---- 3. 创建分层分类器 ----
-    print(f"\n[阶段 3/5] 创建分层分类器 (RML2018 23类树)...")
+    print(f"\n[阶段 3/5] 创建分层分类器 (RML2018 {n_classes}类树)...")
 
     classifier = HierarchicalClassifier(
         tree_config=TREE_CONFIG_2018,
@@ -172,19 +185,19 @@ def main():
     print(f"{'总体准确率':>18s} | {'':<30s} | {'':<8s} | {layer_results['overall_accuracy']:>7.2%}")
 
     # ---- 保存结果 ----
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    os.makedirs(output_dir, exist_ok=True)
 
     # 混淆矩阵
-    cm_path = os.path.join(OUTPUT_DIR, 'confusion_matrix_hierarchical_2018.png')
+    cm_path = os.path.join(output_dir, 'confusion_matrix_hierarchical_2018.png')
     evaluator.plot_confusion_matrix(
         y_test, y_test_pred, save_path=cm_path,
-        title='RML2018 23类分层分类混淆矩阵',
+        title=f'RML2018 {n_classes}类分层分类混淆矩阵',
     )
 
     # 评估报告
-    report_path = os.path.join(OUTPUT_DIR, 'eval_report_hierarchical_2018.txt')
+    report_path = os.path.join(output_dir, 'eval_report_hierarchical_2018.txt')
     with open(report_path, 'w', encoding='utf-8') as f:
-        f.write("RML2018 23类分层 SVM 评估报告\n")
+        f.write(f"RML2018 {n_classes}类分层 SVM 评估报告\n")
         f.write("=" * 70 + "\n\n")
         f.write(f"测试集准确率：{test_metrics['accuracy']:.4f}\n")
         f.write(f"测试集 F1：{test_metrics['f1']:.4f}\n")
@@ -212,16 +225,16 @@ def main():
         _, _, test_idx = dataset.get_split_indices()
         test_snrs = snrs_all[test_idx]
 
-        snr_curve_path = os.path.join(OUTPUT_DIR, 'accuracy_vs_snr.png')
+        snr_curve_path = os.path.join(output_dir, 'accuracy_vs_snr.png')
         evaluator.plot_accuracy_vs_snr(
             y_test, y_test_pred, test_snrs,
             save_path=snr_curve_path,
-            title='RML2018 23类分层分类 SNR 准确率曲线',
+            title=f'RML2018 {n_classes}类分层分类 SNR 准确率曲线',
         )
         print(f"[报告] SNR 准确率曲线已保存至: {snr_curve_path}")
 
     # 保存层准确率 JSON
-    layer_json_path = os.path.join(OUTPUT_DIR, 'layer_accuracies_2018.json')
+    layer_json_path = os.path.join(output_dir, 'layer_accuracies_2018.json')
     with open(layer_json_path, 'w', encoding='utf-8') as f:
         json.dump({
             'layer_accuracies': layer_results['layer_accuracies'],

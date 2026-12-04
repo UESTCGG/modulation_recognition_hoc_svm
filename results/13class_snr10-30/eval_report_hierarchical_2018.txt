@@ -1,0 +1,51 @@
+RML2018 13类分层 SVM 评估报告
+======================================================================
+
+测试集准确率：0.9434
+测试集 F1：0.9432
+训练总耗时：359.76s
+
+逐层准确率：
+           am_mods (AM 4 类分类 (SSB-WC/SC, DSB-WC/SC)): 1.0000
+            analog (FM vs AM (SVM, 双域特征)): 1.0000
+           digital (数字调制家族分类 (ASK/PSK/APSK/QAM/CPM)): 1.0000
+       digital_ask (ASK 子分类 (OOK/4ASK/8ASK)): 0.9784
+  digital_gmsk_oqpsk (GMSK/OQPSK 子分类): 1.0000
+       digital_psk (PSK 子分类 (BPSK/QPSK/8PSK/32PSK + 16APSK纠正)): 1.0000
+       digital_qam (QAM 子分类 (16/32/64/128/256QAM)): 0.8267
+              root (模拟 vs 数字 (SVM + 轨迹连续特征)): 1.0000
+
+  总体: 0.9434
+
+训练时间：
+              root (模拟 vs 数字 (SVM + 轨迹连续特征)): 233.03s
+            analog (FM vs AM (SVM, 双域特征)): 1.81s
+           am_mods (AM 4 类分类 (SSB-WC/SC, DSB-WC/SC)): 0.68s
+           digital (数字调制家族分类 (ASK/PSK/APSK/QAM/CPM)): 96.65s
+       digital_ask (ASK 子分类 (OOK/4ASK/8ASK)): 3.11s
+       digital_psk (PSK 子分类 (BPSK/QPSK/8PSK/32PSK + 16APSK纠正)): 3.14s
+       digital_qam (QAM 子分类 (16/32/64/128/256QAM)): 17.90s
+  digital_gmsk_oqpsk (GMSK/OQPSK 子分类): 2.30s
+
+  总训练时间: 359.76s
+
+分类报告：
+              precision    recall  f1-score   support
+
+        4ASK       0.99      0.97      0.98       440
+        8ASK       0.97      0.99      0.98       440
+        BPSK       1.00      1.00      1.00       440
+        QPSK       1.00      1.00      1.00       440
+        8PSK       1.00      1.00      1.00       440
+       16QAM       0.80      0.80      0.80       440
+       32QAM       0.91      0.96      0.94       440
+       64QAM       0.74      0.75      0.75       440
+      128QAM       0.84      0.79      0.82       440
+   AM-DSB-WC       1.00      1.00      1.00       440
+          FM       1.00      1.00      1.00       440
+        GMSK       1.00      1.00      1.00       440
+       OQPSK       1.00      1.00      1.00       440
+
+    accuracy                           0.94      5720
+   macro avg       0.94      0.94      0.94      5720
+weighted avg       0.94      0.94      0.94      5720

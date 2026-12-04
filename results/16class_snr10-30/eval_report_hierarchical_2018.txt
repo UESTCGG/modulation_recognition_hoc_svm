@@ -1,0 +1,54 @@
+RML2018 16类分层 SVM 评估报告
+======================================================================
+
+测试集准确率：0.8658
+测试集 F1：0.8654
+训练总耗时：653.59s
+
+逐层准确率：
+           am_mods (AM 4 类分类 (SSB-WC/SC, DSB-WC/SC)): 1.0000
+            analog (FM vs AM (SVM, 双域特征)): 1.0000
+           digital (数字调制家族分类 (ASK/PSK/APSK/QAM/CPM)): 0.9998
+       digital_ask (ASK 子分类 (OOK/4ASK/8ASK)): 0.9841
+  digital_gmsk_oqpsk (GMSK/OQPSK 子分类): 1.0000
+       digital_psk (PSK 子分类 (BPSK/QPSK/8PSK/32PSK + 16APSK纠正)): 0.8437
+       digital_qam (QAM 子分类 (16/32/64/128/256QAM)): 0.7073
+              root (模拟 vs 数字 (SVM + 轨迹连续特征)): 0.9994
+
+  总体: 0.8658
+
+训练时间：
+              root (模拟 vs 数字 (SVM + 轨迹连续特征)): 376.22s
+            analog (FM vs AM (SVM, 双域特征)): 1.66s
+           am_mods (AM 4 类分类 (SSB-WC/SC, DSB-WC/SC)): 0.65s
+           digital (数字调制家族分类 (ASK/PSK/APSK/QAM/CPM)): 230.64s
+       digital_ask (ASK 子分类 (OOK/4ASK/8ASK)): 6.72s
+       digital_psk (PSK 子分类 (BPSK/QPSK/8PSK/32PSK + 16APSK纠正)): 6.85s
+       digital_qam (QAM 子分类 (16/32/64/128/256QAM)): 27.47s
+  digital_gmsk_oqpsk (GMSK/OQPSK 子分类): 2.11s
+
+  总训练时间: 653.59s
+
+分类报告：
+              precision    recall  f1-score   support
+
+         OOK       0.99      1.00      1.00       440
+        4ASK       0.97      0.98      0.98       440
+        8ASK       0.98      0.97      0.98       440
+        BPSK       1.00      1.00      1.00       440
+        QPSK       1.00      1.00      1.00       440
+        8PSK       0.68      0.70      0.69       440
+       32PSK       0.69      0.68      0.69       440
+       16QAM       0.73      0.77      0.75       440
+       32QAM       0.91      0.94      0.92       440
+       64QAM       0.60      0.60      0.60       440
+      128QAM       0.77      0.74      0.75       440
+      256QAM       0.52      0.50      0.51       440
+   AM-DSB-WC       1.00      0.99      1.00       440
+          FM       1.00      1.00      1.00       440
+        GMSK       1.00      1.00      1.00       440
+       OQPSK       1.00      1.00      1.00       440
+
+    accuracy                           0.87      7040
+   macro avg       0.87      0.87      0.87      7040
+weighted avg       0.87      0.87      0.87      7040
