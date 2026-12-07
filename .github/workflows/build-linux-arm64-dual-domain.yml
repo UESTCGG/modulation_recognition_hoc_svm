@@ -346,9 +346,10 @@ jobs:
           print("symbol rate version:",
                 api.radioml2018_symbol_rate_api_version())
           PY
+          package_dir="$smoke_dir/radioml2018-13class-dual-domain-hybrid-linux-arm64"
           PYTHONPATH= python2.7 \
-              "$root/examples/python27_ctypes_symbol_rate.py" \
-              --library "$root/libradioml2018_api.so" \
+              "$package_dir/examples/python27_ctypes_symbol_rate.py" \
+              --library "$package_dir/libradioml2018_api.so" \
               --i-file i.raw --q-file q.raw --batch 24 \
               --samples-per-frame 1024 --sample-rate-khz 4000 \
               --input-scale 0.000030517578125
