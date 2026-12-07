@@ -29,9 +29,16 @@ DLL 以 ``--input <npy>`` 启动本程序；NPY 由 DLL 按 Q15 比例
 
 输出
 ----
-成功时向标准输出打印一行紧凑 JSON：
+成功时向标准输出打印一行紧凑 JSON。旧接口（未提供采样率）保持原有
+负载不变：
 
     {"modulations":["QPSK","16QAM"]}
+
+新接口通过 ``--sample-rate-khz`` 传入实际复 IQ 采样率（kHz），在
+同一负载中增加逐帧 ``symbol_rate`` 数组；元素为“数字 空格 单位”的
+字符串，模拟调制或估计不可靠时为 ``null``：
+
+    {"modulations":["QPSK","16QAM"],"symbol_rate":["720 ksample/s",null]}
 
 失败时向标准错误输出诊断并返回非零退出码。DLL 把 worker 的非零
 退出视为推理失败（返回码 2）。
@@ -41,10 +48,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import sys
 from pathlib import Path
-from typing import Optional
+from typing import List, Optional
 
 import numpy as np
 
@@ -173,8 +181,40 @@ def build_classifier(model_dir: Optional[Path] = None):
     return entry
 
 
-def infer_npy(path: str, model_dir: Optional[Path] = None) -> dict:
-    """执行 NPY 推理并返回公共 JSON 负载。"""
+def estimate_symbol_rates(frames: np.ndarray,
+                          modulations: List[str],
+                          sample_rate_khz: float) -> List[Optional[str]]:
+    """逐帧盲估符号率并按实际采样率格式化。
+
+    预测类别只用于选择估计器和判定模拟调制；数值来自同帧 IQ。
+    单帧异常降级为 ``null``，不影响其余帧和分类结果。
+    """
+    # 延迟导入：旧接口路径不依赖符号率扩展模块。
+    from src.preprocessing.symbol_rate_estimator import (
+        estimate_symbol_rate,
+        format_symbol_rate,
+    )
+
+    rates: List[Optional[str]] = []
+    for index, modulation in enumerate(modulations):
+        try:
+            estimate = estimate_symbol_rate(frames[index], modulation)
+            rates.append(format_symbol_rate(estimate.get("rho"),
+                                            sample_rate_khz))
+        except Exception as exc:  # 诊断信息留在 worker stderr
+            print(f"符号率估计失败（帧 {index}）: "
+                  f"{type(exc).__name__}: {exc}", file=sys.stderr)
+            rates.append(None)
+    return rates
+
+
+def infer_npy(path: str, model_dir: Optional[Path] = None,
+              sample_rate_khz: Optional[float] = None) -> dict:
+    """执行 NPY 推理并返回公共 JSON 负载。
+
+    ``sample_rate_khz`` 为 None 时保持旧接口负载（只有 modulations）；
+    提供时增加与帧一一对应的 ``symbol_rate`` 数组。
+    """
     frames = load_iq(path)
     entry = build_classifier(model_dir)
     indices = np.asarray(entry.predict(frames), dtype=np.int64)
@@ -183,9 +223,12 @@ def infer_npy(path: str, model_dir: Optional[Path] = None) -> dict:
         raise RuntimeError("分类器返回的预测数量与输入样本数量不一致")
     if np.any(indices < 0) or np.any(indices >= len(class_names)):
         raise RuntimeError(f"分类器返回了无效类别索引: {indices.tolist()}")
-    return {
-        "modulations": [class_names[int(index)] for index in indices],
-    }
+    modulations = [class_names[int(index)] for index in indices]
+    result = {"modulations": modulations}
+    if sample_rate_khz is not None:
+        result["symbol_rate"] = estimate_symbol_rates(
+            frames, modulations, float(sample_rate_khz))
+    return result
 
 
 def main(argv=None) -> int:
@@ -197,11 +240,19 @@ def main(argv=None) -> int:
         "--model-dir", default=None,
         help="仅调试用；默认从包内相对位置解析模型目录")
     parser.add_argument(
+        "--sample-rate-khz", type=float, default=None,
+        help=("实际输入复 IQ 采样率（kHz，float）。提供时输出逐帧 "
+              "symbol_rate；必须为有限正数"))
+    parser.add_argument(
         "--check", action="store_true",
         help="只加载并输出模型描述，不执行推理")
     args = parser.parse_args(argv)
     if not args.check and not args.input:
         parser.error("需要 --input，或使用 --check")
+    if args.sample_rate_khz is not None and (
+            not math.isfinite(args.sample_rate_khz)
+            or args.sample_rate_khz <= 0.0):
+        parser.error("--sample-rate-khz 必须是有限正数（kHz）")
 
     # 发布包固定 CPU；在任何 torch 导入之前清空 CUDA 可见设备。
     os.environ["CUDA_VISIBLE_DEVICES"] = ""
@@ -214,7 +265,8 @@ def main(argv=None) -> int:
             return 0
         result = infer_npy(
             args.input,
-            Path(args.model_dir) if args.model_dir else None)
+            Path(args.model_dir) if args.model_dir else None,
+            sample_rate_khz=args.sample_rate_khz)
     except Exception as exc:  # 诊断信息交给 DLL 转发到调用进程 stderr
         import traceback
         print(f"推理失败: {type(exc).__name__}: {exc}", file=sys.stderr)

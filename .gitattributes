@@ -1,7 +1,9 @@
 # 冻结验收按文件原始字节校验 SHA256，保留换行与二进制内容。
 /deployment/include/radioml2018_api.h -text
+/deployment/include/radioml2018_api_symbol_rate.h -text
 /deployment/infer_npy.py -text
 /deployment/native/radioml2018_api.c -text
+/deployment/native/radioml2018_api_symbol_rate.c -text
 /models/digital_dual_domain/digital80_candidate_config.json -text
 /models/digital_dual_domain/digital_dual_domain_final.pt -text
 /models/digital_dual_domain/model_manifest.json -text

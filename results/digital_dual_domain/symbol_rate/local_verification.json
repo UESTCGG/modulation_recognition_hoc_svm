@@ -1,0 +1,102 @@
+{
+  "schema": "dual_domain.symbol_rate.local_verification.v1",
+  "created_at": "2026-12-07T22:10:00+08:00",
+  "platform": {
+    "os": "Windows 11 x64",
+    "python": "3.11.7",
+    "torch": "2.6.0+cu124 (CPU inference, CUDA_VISIBLE_DEVICES empty)",
+    "compiler": "x86_64-w64-mingw32-gcc 16.1.0",
+    "note": "Linux ARM64 glibc 2.31 构建和运行验证在 GitHub Actions 中进行；本记录只覆盖本机 Windows 源码级验证。"
+  },
+  "pytest": {
+    "command": "python -m pytest tests/test_symbol_rate_estimator.py -q",
+    "result": "8 passed in 2.16s"
+  },
+  "windows_mingw_build": {
+    "command": "gcc -O2 -Wall -Wextra -shared -o dist/native-test/radioml2018_api.dll deployment/native/radioml2018_api.c deployment/native/radioml2018_api_symbol_rate.c -Wl,--out-implib,dist/native-test/libradioml2018_api.a -lm",
+    "warnings": 0,
+    "dll_bytes": 64954
+  },
+  "windows_fake_worker_ctypes": {
+    "purpose": "验证 C 入口、采样率命令行传递、返回码和旧/新 JSON 结构；worker 只回显采样率，不执行模型。",
+    "old_json": "{\"modulations\":[\"QPSK\"]}",
+    "new_json": "{\"modulations\":[\"QPSK\"],\"symbol_rate\":[\"250.5 ksample/s\"]}",
+    "scaled_json": "{\"modulations\":[\"QPSK\"],\"symbol_rate\":[\"4000 ksample/s\"]}",
+    "invalid_rate_statuses": {
+      "0.0": 1,
+      "-1.0": 1,
+      "NaN": 1,
+      "+Inf": 1
+    },
+    "small_buffer_status": 3,
+    "null_pointer_status": 1,
+    "old_api_version": "1.1.0",
+    "symbol_rate_api_version": "1.0.0"
+  },
+  "windows_real_worker_ctypes": {
+    "purpose": "C 入口 -> worker 源码 -> 冻结分类器 -> 逐帧 symbol_rate 的 Windows 端到端源码验证。worker 由 wrapper 调用 deployment/infer_dual_domain.py，不是冻结 PyInstaller 可执行文件。",
+    "input": "QPSK rho=0.18, GMSK rho=0.18, FM, 4ASK rho=0.32, OQPSK rho=0.07; SNR 24 dB; fs=4000 kHz; 1024 点窗",
+    "old_json": "{\"modulations\":[\"QPSK\",\"GMSK\",\"FM\",\"4ASK\",\"OQPSK\"]}",
+    "new_json": "{\"modulations\":[\"QPSK\",\"GMSK\",\"FM\",\"4ASK\",\"OQPSK\"],\"symbol_rate\":[\"708.245873 ksample/s\",\"744.8 ksample/s\",null,\"1.312292 Msample/s\",\"273.255564 ksample/s\"]}",
+    "expected_symbol_rate_hz": {
+      "QPSK": 720000.0,
+      "GMSK": 720000.0,
+      "4ASK": 1280000.0,
+      "OQPSK": 280000.0
+    },
+    "relative_errors": {
+      "QPSK": -0.0163,
+      "GMSK": 0.0344,
+      "4ASK": 0.0252,
+      "OQPSK": -0.0241
+    },
+    "analog_fm_null": true,
+    "old_new_modulations_equal": true
+  },
+  "worker_source_old_new": {
+    "command": "python deployment/infer_dual_domain.py --input frames.npy [--sample-rate-khz 4000]",
+    "old_json": "{\"modulations\":[\"QPSK\",\"GMSK\",\"FM\",\"4ASK\",\"OQPSK\"]}",
+    "new_json": "{\"modulations\":[\"QPSK\",\"GMSK\",\"FM\",\"4ASK\",\"OQPSK\"],\"symbol_rate\":[\"708.246366 ksample/s\",\"744.8 ksample/s\",null,\"1.312271 Msample/s\",\"273.255469 ksample/s\"]}",
+    "note": "该运行使用最终 beta 上限 0.50 和 GMSK 半衰容差 0.20。与 windows_real_worker_ctypes 的 QPSK 708.245873 差异来自输入路径：前者读取未量化的 float32 NPY，后者经过 int16 往返；差异约 7e-7 相对量级。"
+  },
+  "ci_smoke_simulation": {
+    "purpose": "在 Windows 上按 ARM64 workflow 相同的波形条件预演 CI 断言。",
+    "input": "8 窗 QPSK rho=0.18 + 8 窗 GMSK rho=0.07 + 8 窗 FM; SNR 24 dB; fs=4000 kHz",
+    "command": "python deployment/infer_dual_domain.py --input frames.npy --sample-rate-khz 4000",
+    "modulations": ["QPSK" x 8, "GMSK" x 8, "FM" x 8],
+    "digital_non_null": 16,
+    "digital_total": 16,
+    "fm_all_null": true,
+    "max_relative_error": {
+      "QPSK": -0.0761,
+      "GMSK": -0.1129
+    },
+    "assertions_that_ci_applies": [
+      "old == npy modulations",
+      "new/scaled modulations == old",
+      "old JSON has no symbol_rate",
+      "new symbol_rate length == 24",
+      "each non-null rate matches unit regex",
+      "each non-null digital rate within 30% of known rho*fs",
+      "FM group all null",
+      "digital group non-null >= 12/16",
+      "invalid sample rates 0/-1/NaN/Inf return 1"
+    ]
+  },
+  "symbol_rate_validation": {
+    "path": "results/digital_dual_domain/symbol_rate/validation.json",
+    "n": 1320,
+    "coverage": 0.9401515151515152,
+    "median_abs_error": 0.011978531995566866,
+    "p90_abs_error": 0.1064263552101482,
+    "bad20": 14,
+    "classifier_exact": 1269,
+    "classifier_total": 1320,
+    "note": "预测类别路由与真实类别路由总体统计相同；51 帧误分类仍在同一估计器家族内。"
+  },
+  "not_yet_verified": [
+    "Linux ARM64 编译、glibc <= 2.31 扫描、冻结 PyInstaller worker 和 Python 2.7 ctypes 调用由 GitHub Actions 完成，本记录不替代 CI 结果。",
+    "未使用实采数字信号验证符号率；当前只有生成器已知符号率的合成波形。",
+    "Windows 预编译 DLL 未重建，仍为旧 ABI 1.1.0；新接口只在当前源码构建和 Linux ARM64 包中提供。"
+  ]
+}

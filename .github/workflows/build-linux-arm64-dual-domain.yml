@@ -5,6 +5,13 @@ on:
     branches: [13class-training]
     paths:
       - .github/workflows/build-linux-arm64-dual-domain.yml
+      - deployment/**
+      - docs/**
+      - models/**
+      - scripts/**
+      - src/**
+      - tests/**
+      - results/digital_dual_domain/**
 permissions:
   contents: read
 jobs:
@@ -13,6 +20,8 @@ jobs:
     container: python:3.11-bullseye
     steps:
       - uses: actions/checkout@v4
+      - name: Check out dual-domain-v1 for frozen classification audit
+        uses: actions/checkout@v4
         with:
           ref: dual-domain-v1
           path: baseline
@@ -25,18 +34,19 @@ jobs:
           apt-get update -qq
           apt-get install -y --no-install-recommends python2.7
       - name: Install CPU build dependencies
-        working-directory: baseline
         shell: bash
         run: |
           python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r deployment/requirements-dual-domain-build.txt h5py
       - name: Compile worker and shared library
-        working-directory: baseline
         shell: bash
         run: |
           python - <<'PY'
+          import hashlib
+          import json
           import sys
           from pathlib import Path
+
           from PyInstaller.__main__ import run
           import torch
 
@@ -45,6 +55,24 @@ jobs:
 
           build.verify_formal_freeze()
           assert torch.version.cuda is None, torch.__version__
+
+          # 显式审计：冻结分类源码闭包与 dual-domain-v1 标签逐字节一致。
+          manifest = json.loads(Path(
+              "results/digital_dual_domain/formal/freeze_manifest.json"
+          ).read_text(encoding="utf-8"))
+          mismatched = []
+          for rel in manifest["source_hashes"]:
+              current = Path(rel.replace("\\", "/"))
+              baseline = Path("baseline") / current
+              if not current.is_file() or not baseline.is_file():
+                  mismatched.append(rel + " (missing)")
+                  continue
+              sha_current = hashlib.sha256(current.read_bytes()).hexdigest()
+              sha_baseline = hashlib.sha256(baseline.read_bytes()).hexdigest()
+              if sha_current != sha_baseline:
+                  mismatched.append(rel)
+          assert not mismatched, mismatched
+
           package = Path("dist/radioml2018-13class-dual-domain-hybrid-linux-arm64")
           args = ["--noconfirm", "--onedir", "--name", build.WORKER_NAME,
                   "--distpath", "build/linux-worker", "--paths", ".", "--paths", "scripts"]
@@ -58,14 +86,16 @@ jobs:
           package=dist/radioml2018-13class-dual-domain-hybrid-linux-arm64
           mv build/linux-worker/radioml2018_infer "$package/worker"
           install -D deployment/include/radioml2018_api.h "$package/include/radioml2018_api.h"
-          gcc -O2 -Wall -Wextra -shared -fPIC deployment/native/radioml2018_api.c -o "$package/libradioml2018_api.so" -ldl -lm
-          cat > "$package/README.txt" <<'EOF'
-          双域 13 类调制识别，Linux ARM64，构建及验证环境 Debian 11（glibc 2.31）。
-          解包后保留 worker、models 和 libradioml2018_api.so 的相对位置。
-          C/C++ API 见 include/radioml2018_api.h。每帧输入 1024 个复采样点。
-          默认 Q15 缩放为 1/32768。NPY 支持 float32 (batch, 2, 1024)。
-          命令行入口为 worker/radioml2018_infer --input frames.npy。
-          EOF
+          install -D deployment/include/radioml2018_api_symbol_rate.h "$package/include/radioml2018_api_symbol_rate.h"
+          gcc -O2 -Wall -Wextra -shared -fPIC \
+              deployment/native/radioml2018_api.c \
+              deployment/native/radioml2018_api_symbol_rate.c \
+              -o "$package/libradioml2018_api.so" -Wl,-z,defs -ldl -lm
+          install -D deployment/PACKAGE_README_DUAL_DOMAIN_ARM64.txt "$package/README.txt"
+          install -D docs/RADIOML2018_API_DUAL_DOMAIN.md "$package/RADIOML2018_API.md"
+          install -D docs/RADIOML2018_SYMBOL_RATE_API.md "$package/RADIOML2018_SYMBOL_RATE_API.md"
+          install -D deployment/examples/python27_ctypes_symbol_rate.py \
+              "$package/examples/python27_ctypes_symbol_rate.py"
           tar -czf "$package.tar.gz" -C dist "${package##*/}"
           python - "$package" <<'PY' > glibc-symbols.txt
           import re
@@ -80,27 +110,89 @@ jobs:
               with path.open("rb") as stream:
                   if stream.read(4) != b"\x7fELF":
                       continue
-              output = subprocess.check_output(["readelf", "--version-info", "--wide", path], text=True)
-              versions.update(re.findall(r"\bGLIBC_([0-9]+(?:\.[0-9]+)+)\b", output))
-          for version in sorted(versions, key=lambda value: tuple(map(int, value.split(".")))):
+              output = subprocess.check_output(
+                  ["readelf", "--version-info", "--wide", path], text=True)
+              versions.update(re.findall(
+                  r"\bGLIBC_([0-9]+(?:\.[0-9]+)+)\b", output))
+          for version in sorted(versions,
+                                key=lambda value: tuple(map(int, value.split(".")))):
               print("GLIBC_" + version)
           PY
           max_glibc=$(tail -1 glibc-symbols.txt)
           echo "最高 GLIBC 符号版本 $max_glibc"
           test -n "$max_glibc"
           test "$(printf '%s\n' "$max_glibc" GLIBC_2.31 | sort -V | tail -1)" = GLIBC_2.31
+          sha256sum "$package/libradioml2018_api.so"
           sha256sum "$package.tar.gz"
+      - name: Generate known-symbol-rate waveforms for API verification
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          import numpy as np
+
+          from src.digital80 import config as C
+          from src.digital80 import generator as G
+
+          out = Path("dist/symbol-rate-smoke")
+          out.mkdir(parents=True, exist_ok=True)
+          specs = [("QPSK", 0.18), ("GMSK", 0.07), ("FM", 0.18)]
+          frames = []
+          manifest = []
+          for cls, rho in specs:
+              condition = {
+                  "fs_hz": 4_000_000.0,
+                  "rs_hz": 4_000_000.0 * rho,
+                  "rho": rho,
+              }
+              recording = G.generate_recording(
+                  split="dev",
+                  condition_id="CI_SR_%s" % cls,
+                  condition=condition,
+                  class_name=cls,
+                  snr_db=24.0,
+                  recording_index=0,
+              )
+              for window in range(8):
+                  start = window * C.FRAME_LEN
+                  x = recording["x"][start:start + C.FRAME_LEN]
+                  iq = np.stack([x.real, x.imag],
+                                axis=0).astype(np.float64)
+                  iq16 = np.clip(np.round(iq * C.Q15_SCALE * 32768.0),
+                                 -32768, 32767).astype("<i2")
+                  frames.append(iq16)
+                  manifest.append({
+                      "class": cls,
+                      "rho": rho,
+                      "window": window,
+                      "sample_rate_khz": 4000.0,
+                      "expected_symbol_rate_hz": rho * 4000.0 * 1000.0,
+                  })
+          batch = np.stack(frames, axis=0)
+          batch[:, 0].tofile(str(out / "i.raw"))
+          batch[:, 1].tofile(str(out / "q.raw"))
+          np.save(str(out / "frames.npy"),
+                  batch.astype(np.float32) / 32768.0)
+          (out / "manifest.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2),
+              encoding="utf-8")
+          print("generated", batch.shape, "frames")
+          PY
       - name: Verify the extracted package through the native API
-        working-directory: baseline
         shell: bash
         run: |
           archive="$PWD/dist/radioml2018-13class-dual-domain-hybrid-linux-arm64.tar.gz"
           smoke_dir=$(mktemp -d)
           tar -xzf "$archive" -C "$smoke_dir"
+          cp dist/symbol-rate-smoke/* "$smoke_dir"/
           cd "$smoke_dir"
           PYTHONPATH= CUDA_VISIBLE_DEVICES= python - <<'PY'
           import ctypes as c
           import json
+          import math
+          import re
           from pathlib import Path
 
           import numpy as np
@@ -108,45 +200,161 @@ jobs:
           root = Path("radioml2018-13class-dual-domain-hybrid-linux-arm64").resolve()
           api = c.CDLL(str(root / "libradioml2018_api.so"))
           api.radioml2018_last_error.restype = c.c_char_p
+          api.radioml2018_symbol_rate_last_error.restype = c.c_char_p
           api.radioml2018_predict_npy.argtypes = [c.c_char_p, c.c_char_p, c.c_size_t]
           pointer = np.ctypeslib.ndpointer(dtype=np.int16, flags="C_CONTIGUOUS")
           api.radioml2018_predict_i16.argtypes = [
               pointer, pointer, c.c_size_t, c.c_size_t, c.c_char_p, c.c_size_t,
           ]
-          iq = np.random.default_rng(42).integers(-16000, 16000, (3, 2, 1024), dtype=np.int16)
-          np.save("frames.npy", iq.astype(np.float32) / 32768)
-          buffer = c.create_string_buffer(4096)
+          api.radioml2018_predict_i16_with_sample_rate.argtypes = [
+              pointer, pointer, c.c_size_t, c.c_size_t, c.c_float,
+              c.c_char_p, c.c_size_t,
+          ]
+          api.radioml2018_predict_i16_scaled_with_sample_rate.argtypes = [
+              pointer, pointer, c.c_size_t, c.c_size_t, c.c_float, c.c_float,
+              c.c_char_p, c.c_size_t,
+          ]
 
-          def read_result(status):
-              assert status == 0, api.radioml2018_last_error()
-              return json.loads(buffer.value)["modulations"]
+          iq = np.fromfile("i.raw", dtype="<i2").reshape(24, 1024)
+          qq = np.fromfile("q.raw", dtype="<i2").reshape(24, 1024)
+          manifest = json.loads(Path("manifest.json").read_text())
+          buffer = c.create_string_buffer(65536)
 
-          npy = read_result(api.radioml2018_predict_npy(b"frames.npy", buffer, len(buffer)))
-          q15 = read_result(api.radioml2018_predict_i16(
-              iq[:, 0].copy(), iq[:, 1].copy(), 3, 1024, buffer, len(buffer),
-          ))
-          classes = {"4ASK", "8ASK", "BPSK", "QPSK", "8PSK", "16QAM", "32QAM",
-                     "64QAM", "128QAM", "AM-DSB-WC", "FM", "GMSK", "OQPSK"}
-          assert npy == q15 and len(npy) == 3 and set(npy) <= classes, (npy, q15)
-          print("NPY/Q15 predictions agree:", npy)
+          def read_result(status, extension=False):
+              assert status == 0, (
+                  api.radioml2018_symbol_rate_last_error() if extension
+                  else api.radioml2018_last_error())
+              return json.loads(buffer.value)
+
+          npy = read_result(api.radioml2018_predict_npy(
+              b"frames.npy", buffer, len(buffer)))
+          old = read_result(api.radioml2018_predict_i16(
+              iq.copy(), qq.copy(), 24, 1024, buffer, len(buffer)))
+          new = read_result(api.radioml2018_predict_i16_with_sample_rate(
+              iq.copy(), qq.copy(), 24, 1024, c.c_float(4000.0),
+              buffer, len(buffer)), True)
+          scaled = read_result(api.radioml2018_predict_i16_scaled_with_sample_rate(
+              iq.copy(), qq.copy(), 24, 1024, c.c_float(1.0 / 32768.0),
+              c.c_float(4000.0), buffer, len(buffer)), True)
+          assert old == npy, (old, npy)
+          assert new["modulations"] == old["modulations"]
+          assert scaled["modulations"] == old["modulations"]
+          assert "symbol_rate" not in old
+          assert len(new["symbol_rate"]) == len(new["modulations"]) == 24
+          pattern = re.compile(r"^([0-9.]+) (sample/s|ksample/s|Msample/s|Gsample/s)$")
+          factor = {"sample/s": 1.0, "ksample/s": 1e3,
+                    "Msample/s": 1e6, "Gsample/s": 1e9}
+          for index, value in enumerate(new["symbol_rate"]):
+              if value is None:
+                  continue
+              match = pattern.match(value)
+              assert match, value
+              rate_hz = float(match.group(1)) * factor[match.group(2)]
+              expected = manifest[index]["expected_symbol_rate_hz"]
+              assert abs(rate_hz / expected - 1.0) < 0.30, (
+                  value, expected)
+          # FM 组（索引 16..23）必须为 null；QPSK/GMSK 组至少 12/16
+          # 帧有非 null 且误差 <30% 的可靠输出。
+          assert all(label == "FM" for label in new["modulations"][16:])
+          assert all(value is None for value in new["symbol_rate"][16:])
+          digital_rates = new["symbol_rate"][:16]
+          non_null = sum(1 for value in digital_rates if value is not None)
+          assert non_null >= 12, (non_null, digital_rates)
+          for bad in (0.0, -1.0, float("nan"), float("inf")):
+              status = api.radioml2018_predict_i16_with_sample_rate(
+                  iq.copy(), qq.copy(), 24, 1024, c.c_float(bad),
+                  buffer, len(buffer))
+              assert status == 1
+              assert api.radioml2018_symbol_rate_last_error()
+          print("known-rate NPY/Q15/new predictions:", new["modulations"])
+          print("symbol_rate:", new["symbol_rate"])
+          print("Python 3 native API verification passed")
           PY
-          PYTHONPATH= CUDA_VISIBLE_DEVICES= python2.7 - <<'PY'
+          PYTHONPATH= python2.7 - <<'PY'
+          import array
           import ctypes as c
           import json
-          import os
+          import math
+          import re
+          import sys
 
-          api = c.CDLL(os.path.abspath("radioml2018-13class-dual-domain-hybrid-linux-arm64/libradioml2018_api.so"))
+          root = "radioml2018-13class-dual-domain-hybrid-linux-arm64"
+          api = c.CDLL(root + "/libradioml2018_api.so")
           api.radioml2018_last_error.restype = c.c_char_p
-          api.radioml2018_predict_npy.argtypes = [c.c_char_p, c.c_char_p, c.c_size_t]
-          buffer = c.create_string_buffer(4096)
-          status = api.radioml2018_predict_npy("frames.npy", buffer, len(buffer))
+          api.radioml2018_symbol_rate_last_error.restype = c.c_char_p
+          api.radioml2018_api_version.restype = c.c_char_p
+          api.radioml2018_symbol_rate_api_version.restype = c.c_char_p
+          ptr = c.POINTER(c.c_int16)
+          api.radioml2018_predict_i16.argtypes = [
+              ptr, ptr, c.c_size_t, c.c_size_t, c.c_char_p, c.c_size_t]
+          api.radioml2018_predict_i16_with_sample_rate.argtypes = [
+              ptr, ptr, c.c_size_t, c.c_size_t, c.c_float,
+              c.c_char_p, c.c_size_t]
+
+          count = 24 * 1024
+          def read_i16(path):
+              values = array.array("h")
+              with open(path, "rb") as stream:
+                  values.fromfile(stream, count)
+              if sys.byteorder != "little":
+                  values.byteswap()
+              return (c.c_int16 * count)(*values)
+
+          i_values = read_i16("i.raw")
+          q_values = read_i16("q.raw")
+          manifest = json.loads(open("manifest.json").read())
+          buffer = c.create_string_buffer(65536)
+
+          status = api.radioml2018_predict_i16(
+              i_values, q_values, 24, 1024, buffer, len(buffer))
           assert status == 0, api.radioml2018_last_error()
-          assert len(json.loads(buffer.value)["modulations"]) == 3
-          print("Python 2.7 ctypes smoke passed")
+          old = json.loads(buffer.value)
+          assert "symbol_rate" not in old
+
+          status = api.radioml2018_predict_i16_with_sample_rate(
+              i_values, q_values, 24, 1024, c.c_float(4000.0),
+              buffer, len(buffer))
+          assert status == 0, api.radioml2018_symbol_rate_last_error()
+          new = json.loads(buffer.value)
+          assert new["modulations"] == old["modulations"]
+          assert len(new["symbol_rate"]) == 24
+          pattern = re.compile(
+              r"^([0-9.]+) (sample/s|ksample/s|Msample/s|Gsample/s)$")
+          factor = {"sample/s": 1.0, "ksample/s": 1e3,
+                    "Msample/s": 1e6, "Gsample/s": 1e9}
+          for index, value in enumerate(new["symbol_rate"]):
+              if value is None:
+                  continue
+              match = pattern.match(value)
+              assert match, value
+              rate_hz = float(match.group(1)) * factor[match.group(2)]
+              expected = manifest[index]["expected_symbol_rate_hz"]
+              assert abs(rate_hz / expected - 1.0) < 0.30, (value, expected)
+          assert all(label == "FM" for label in new["modulations"][16:])
+          assert all(value is None for value in new["symbol_rate"][16:])
+          non_null = sum(1 for value in new["symbol_rate"][:16]
+                         if value is not None)
+          assert non_null >= 12, (non_null, new["symbol_rate"])
+          for bad in (0.0, -1.0, float("nan"), float("inf")):
+              status = api.radioml2018_predict_i16_with_sample_rate(
+                  i_values, q_values, 24, 1024, c.c_float(bad),
+                  buffer, len(buffer))
+              assert status == 1
+              assert api.radioml2018_symbol_rate_last_error()
+          print("Python 2.7 old/new native API verification passed")
+          print("old version:", api.radioml2018_api_version())
+          print("symbol rate version:",
+                api.radioml2018_symbol_rate_api_version())
           PY
+          PYTHONPATH= python2.7 \
+              "$root/examples/python27_ctypes_symbol_rate.py" \
+              --library "$root/libradioml2018_api.so" \
+              --i-file i.raw --q-file q.raw --batch 24 \
+              --samples-per-frame 1024 --sample-rate-khz 4000 \
+              --input-scale 0.000030517578125
       - uses: actions/upload-artifact@v4
         with:
           name: radioml2018-13class-dual-domain-hybrid-linux-arm64
-          path: baseline/dist/radioml2018-13class-dual-domain-hybrid-linux-arm64.tar.gz
+          path: dist/radioml2018-13class-dual-domain-hybrid-linux-arm64.tar.gz
           if-no-files-found: error
           compression-level: 0
