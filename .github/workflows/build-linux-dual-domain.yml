@@ -30,12 +30,13 @@ jobs:
           import sys
           from pathlib import Path
           from PyInstaller.__main__ import run
+          import torch
 
           sys.path.insert(0, "deployment")
           import build_package_dual_domain as build
 
           build.verify_formal_freeze()
-          build.verify_build_environment()
+          assert torch.version.cuda is None, torch.__version__
           package = Path("dist/radioml2018-13class-dual-domain-hybrid-linux-x64")
           args = ["--noconfirm", "--onedir", "--name", build.WORKER_NAME,
                   "--distpath", "build/linux-worker", "--paths", ".", "--paths", "scripts"]
