@@ -1,0 +1,106 @@
+name: Build Linux dual-domain package
+on:
+  workflow_dispatch:
+  push:
+    branches: [13class-training]
+    paths:
+      - .github/workflows/build-linux-dual-domain.yml
+permissions:
+  contents: read
+jobs:
+  linux-x64:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dual-domain-v1
+          path: baseline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU build dependencies
+        working-directory: baseline
+        run: |
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r deployment/requirements-dual-domain-build.txt h5py
+      - name: Compile worker and shared library
+        working-directory: baseline
+        run: |
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          from PyInstaller.__main__ import run
+
+          sys.path.insert(0, "deployment")
+          import build_package_dual_domain as build
+
+          build.verify_formal_freeze()
+          build.verify_build_environment()
+          package = Path("dist/radioml2018-13class-dual-domain-hybrid-linux-x64")
+          args = ["--noconfirm", "--onedir", "--name", build.WORKER_NAME,
+                  "--distpath", "build/linux-worker", "--paths", ".", "--paths", "scripts"]
+          for module in build.HIDDEN_IMPORTS:
+              args.extend(["--hidden-import", module])
+          for module in build.EXCLUDE_MODULES:
+              args.extend(["--exclude-module", module])
+          run([*args, str(build.ENTRY)])
+          build.copy_model_files(package)
+          PY
+          package=dist/radioml2018-13class-dual-domain-hybrid-linux-x64
+          mv build/linux-worker/radioml2018_infer "$package/worker"
+          install -D deployment/include/radioml2018_api.h "$package/include/radioml2018_api.h"
+          gcc -O2 -Wall -Wextra -shared -fPIC deployment/native/radioml2018_api.c -o "$package/libradioml2018_api.so" -ldl -lm
+          cat > "$package/README.txt" <<'EOF'
+          双域 13 类调制识别，Linux x86-64，构建环境 Ubuntu 24.04。
+          解包后保留 worker、models 和 libradioml2018_api.so 的相对位置。
+          C/C++ API 见 include/radioml2018_api.h。每帧输入 1024 个复采样点。
+          默认 Q15 缩放为 1/32768。NPY 支持 float32 (batch, 2, 1024)。
+          命令行入口为 worker/radioml2018_infer --input frames.npy。
+          EOF
+          tar -czf "$package.tar.gz" -C dist "${package##*/}"
+          sha256sum "$package.tar.gz"
+      - name: Verify the extracted package through the native API
+        working-directory: baseline
+        run: |
+          archive="$PWD/dist/radioml2018-13class-dual-domain-hybrid-linux-x64.tar.gz"
+          smoke_dir=$(mktemp -d)
+          tar -xzf "$archive" -C "$smoke_dir"
+          cd "$smoke_dir"
+          PYTHONPATH= CUDA_VISIBLE_DEVICES= python - <<'PY'
+          import ctypes as c
+          import json
+          from pathlib import Path
+
+          import numpy as np
+
+          root = Path("radioml2018-13class-dual-domain-hybrid-linux-x64").resolve()
+          api = c.CDLL(str(root / "libradioml2018_api.so"))
+          api.radioml2018_last_error.restype = c.c_char_p
+          api.radioml2018_predict_npy.argtypes = [c.c_char_p, c.c_char_p, c.c_size_t]
+          pointer = np.ctypeslib.ndpointer(dtype=np.int16, flags="C_CONTIGUOUS")
+          api.radioml2018_predict_i16.argtypes = [
+              pointer, pointer, c.c_size_t, c.c_size_t, c.c_char_p, c.c_size_t,
+          ]
+          iq = np.random.default_rng(42).integers(-16000, 16000, (3, 2, 1024), dtype=np.int16)
+          np.save("frames.npy", iq.astype(np.float32) / 32768)
+          buffer = c.create_string_buffer(4096)
+
+          def read_result(status):
+              assert status == 0, api.radioml2018_last_error()
+              return json.loads(buffer.value)["modulations"]
+
+          npy = read_result(api.radioml2018_predict_npy(b"frames.npy", buffer, len(buffer)))
+          q15 = read_result(api.radioml2018_predict_i16(
+              iq[:, 0].copy(), iq[:, 1].copy(), 3, 1024, buffer, len(buffer),
+          ))
+          classes = {"4ASK", "8ASK", "BPSK", "QPSK", "8PSK", "16QAM", "32QAM",
+                     "64QAM", "128QAM", "AM-DSB-WC", "FM", "GMSK", "OQPSK"}
+          assert npy == q15 and len(npy) == 3 and set(npy) <= classes, (npy, q15)
+          print("NPY/Q15 predictions agree:", npy)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: radioml2018-13class-dual-domain-hybrid-linux-x64
+          path: baseline/dist/radioml2018-13class-dual-domain-hybrid-linux-x64.tar.gz
+          if-no-files-found: error
+          compression-level: 0
