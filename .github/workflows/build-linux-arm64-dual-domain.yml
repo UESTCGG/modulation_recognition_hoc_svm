@@ -67,8 +67,24 @@ jobs:
           命令行入口为 worker/radioml2018_infer --input frames.npy。
           EOF
           tar -czf "$package.tar.gz" -C dist "${package##*/}"
-          find "$package" -type f -exec readelf --version-info {} + 2>/dev/null \
-            | grep -oE 'GLIBC_[0-9]+(\.[0-9]+)+' | sort -Vu > glibc-symbols.txt
+          python - "$package" <<'PY' > glibc-symbols.txt
+          import re
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          versions = set()
+          for path in Path(sys.argv[1]).rglob("*"):
+              if not path.is_file() or path.is_symlink():
+                  continue
+              with path.open("rb") as stream:
+                  if stream.read(4) != b"\x7fELF":
+                      continue
+              output = subprocess.check_output(["readelf", "--version-info", "--wide", path], text=True)
+              versions.update(re.findall(r"\bGLIBC_([0-9]+(?:\.[0-9]+)+)\b", output))
+          for version in sorted(versions, key=lambda value: tuple(map(int, value.split(".")))):
+              print("GLIBC_" + version)
+          PY
           max_glibc=$(tail -1 glibc-symbols.txt)
           echo "最高 GLIBC 符号版本 $max_glibc"
           test -n "$max_glibc"
