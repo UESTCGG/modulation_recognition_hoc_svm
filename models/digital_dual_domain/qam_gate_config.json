@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "gate_type": "simple_threshold",
+  "checkpoint_path": "qam_iq.pt",
+  "checkpoint_sha256": "7bdac56925db918c5ca16b07a16286a32c58a606cf2a879bcfadfe2fbc14c0ec",
+  "input_normalization": "per_frame_rms_to_checkpoint_train_two_channel_rms",
+  "timing_backend": "frame85",
+  "amplitude_starts": "reduced6",
+  "frame_len": 1024,
+  "class_names": [
+    "16QAM",
+    "32QAM",
+    "64QAM",
+    "128QAM"
+  ],
+  "thresholds": {
+    "n_est_min": 50,
+    "timing_conc_min": 0.0,
+    "r4_min": 0.0,
+    "n_sym_min": 40,
+    "margin_min": 0.01,
+    "sigma_max": 0.08,
+    "phase_quality_min": 0.0,
+    "phase_residual_max": 1000000000.0
+  },
+  "feature_names": [
+    "n_est_min",
+    "timing_conc_first",
+    "phase_lock_r4_first",
+    "n_sym_min",
+    "margin_per_symbol",
+    "sigma_over_gain",
+    "phase_quality_min",
+    "phase_residual_norm"
+  ],
+  "norm_stats": {
+    "mean": [
+      0.0011122246505692601,
+      0.0008818128844723105
+    ],
+    "std": [
+      0.7081713676452637,
+      0.7093154191970825
+    ],
+    "use_amp_channel": false,
+    "n_frames": 6160
+  },
+  "recipe": {
+    "tag": "ablate_2ch_noaug_s42",
+    "use_amp_channel": false,
+    "phase_aug": false,
+    "epochs": 60,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.0,
+    "dropout": 0.1,
+    "patience": 12,
+    "seed": 42,
+    "stem_channels": 96,
+    "widths": [
+      64,
+      128,
+      256,
+      256
+    ],
+    "blocks_per_stage": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "dilations": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "head_dim": 256,
+    "num_workers": 0,
+    "amp": true,
+    "grad_clip": 5.0,
+    "max_batches": 0,
+    "deterministic": true
+  },
+  "seed": 42,
+  "best_epoch": 40,
+  "best_val_acc": 0.9681818181818181,
+  "best_val_correct": 852,
+  "train_frames": 6160,
+  "val_frames": 880,
+  "recipe_sha256": "d6236bea427903a2049a10ec0adc8b8298a35e355859435f44c785d0bdcf8161",
+  "source_gate_config": {
+    "path": "results/qam85_acceptance/gate_config_7ad80e23.json",
+    "sha256": "7ad80e23b2958c99b735d38bdcd0a25bcc2a2e016eb86ccf3931662df381c049",
+    "expected_sha256": "7ad80e23b2958c99b735d38bdcd0a25bcc2a2e016eb86ccf3931662df381c049",
+    "selection": {
+      "data": "RML old val 880 + synthetic calibration grid",
+      "holdout_independent": true,
+      "simple_preferred": true,
+      "score_definition": "0.45*clean_route + 0.35*clean_accuracy + 0.20*calibration_accuracy - 10*max(0,0.90-rml_accuracy)"
+    },
+    "source_recipe_sha256": "a98224c67bbfb886f17b170b3e6785d8b45429a13d79c8c4b5091e65c13ffb78"
+  },
+  "binding_note": "门控阈值/时钟处理/幅度似然/RMS 规则逐字段保留自归档配置；checkpoint、SHA 与 norm_stats 绑定本轮 train-only 重训结果。",
+  "source": {
+    "path": "models\\hierarchical_2018_13class_qam_hybrid\\gate_config.json",
+    "sha256": "1e992731c1cc1c2a68e2b22d55d410a15dc4174d39b42a9ef054b202ddd02418",
+    "note": "只复制门控阈值/幅度分支配置；不使用旧 QAM IQ checkpoint，QAM IQ 判决改由本候选多速率后端给出。"
+  }
+}

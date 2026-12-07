@@ -1,5 +1,11 @@
 # 高阶累积量（HOC）特征提取模块
 from .hoc import extract_hoc_features, compute_cumulants
+# 修正版复信号累积量（完整矩-累积量关系）
+from .cumulants import (
+    compute_cumulants as compute_cumulants_corrected,
+    extract_cumulant_features,
+    extract_cumulant_features_iq,
+)
 # 星座图特征提取模块
 from .constellation import extract_constellation_features
 # 谱特征提取模块

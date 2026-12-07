@@ -1,0 +1,2066 @@
+{
+  "schema": "digital80.final_registry.v1",
+  "registered_at": "2026-12-06T23:41:20+08:00",
+  "status": "registered_only_no_iq_generated",
+  "config_canonical_sha256": "151768bfa37e854c1343b1c1615fafb954f06250a3da25d750a8ef6e533b9ec1",
+  "conditions": [
+    "F1_r018",
+    "F2_r007"
+  ],
+  "condition_defs": {
+    "F1_r018": {
+      "fs_hz": 4800000.0,
+      "rs_hz": 864000.0,
+      "rho": 0.18,
+      "label": "final unseen 0.18 cycles/sample"
+    },
+    "F2_r007": {
+      "fs_hz": 4000000.0,
+      "rs_hz": 280000.0,
+      "rho": 0.07,
+      "label": "final low-side 0.07 cycles/sample"
+    }
+  },
+  "seed_namespace": "digital80-final-v1",
+  "recording_plan": {
+    "digital": [
+      {
+        "recording_id": "final_F1_r018_4ASK_12_0",
+        "condition_id": "F1_r018",
+        "class_name": "4ASK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_4ASK_12_1",
+        "condition_id": "F1_r018",
+        "class_name": "4ASK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_4ASK_12_2",
+        "condition_id": "F1_r018",
+        "class_name": "4ASK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_4ASK_12_3",
+        "condition_id": "F1_r018",
+        "class_name": "4ASK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_4ASK_18_0",
+        "condition_id": "F1_r018",
+        "class_name": "4ASK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_4ASK_18_1",
+        "condition_id": "F1_r018",
+        "class_name": "4ASK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_4ASK_18_2",
+        "condition_id": "F1_r018",
+        "class_name": "4ASK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_4ASK_18_3",
+        "condition_id": "F1_r018",
+        "class_name": "4ASK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_4ASK_24_0",
+        "condition_id": "F1_r018",
+        "class_name": "4ASK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_4ASK_24_1",
+        "condition_id": "F1_r018",
+        "class_name": "4ASK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_4ASK_24_2",
+        "condition_id": "F1_r018",
+        "class_name": "4ASK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_4ASK_24_3",
+        "condition_id": "F1_r018",
+        "class_name": "4ASK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_8ASK_12_0",
+        "condition_id": "F1_r018",
+        "class_name": "8ASK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_8ASK_12_1",
+        "condition_id": "F1_r018",
+        "class_name": "8ASK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_8ASK_12_2",
+        "condition_id": "F1_r018",
+        "class_name": "8ASK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_8ASK_12_3",
+        "condition_id": "F1_r018",
+        "class_name": "8ASK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_8ASK_18_0",
+        "condition_id": "F1_r018",
+        "class_name": "8ASK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_8ASK_18_1",
+        "condition_id": "F1_r018",
+        "class_name": "8ASK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_8ASK_18_2",
+        "condition_id": "F1_r018",
+        "class_name": "8ASK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_8ASK_18_3",
+        "condition_id": "F1_r018",
+        "class_name": "8ASK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_8ASK_24_0",
+        "condition_id": "F1_r018",
+        "class_name": "8ASK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_8ASK_24_1",
+        "condition_id": "F1_r018",
+        "class_name": "8ASK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_8ASK_24_2",
+        "condition_id": "F1_r018",
+        "class_name": "8ASK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_8ASK_24_3",
+        "condition_id": "F1_r018",
+        "class_name": "8ASK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_BPSK_12_0",
+        "condition_id": "F1_r018",
+        "class_name": "BPSK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_BPSK_12_1",
+        "condition_id": "F1_r018",
+        "class_name": "BPSK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_BPSK_12_2",
+        "condition_id": "F1_r018",
+        "class_name": "BPSK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_BPSK_12_3",
+        "condition_id": "F1_r018",
+        "class_name": "BPSK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_BPSK_18_0",
+        "condition_id": "F1_r018",
+        "class_name": "BPSK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_BPSK_18_1",
+        "condition_id": "F1_r018",
+        "class_name": "BPSK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_BPSK_18_2",
+        "condition_id": "F1_r018",
+        "class_name": "BPSK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_BPSK_18_3",
+        "condition_id": "F1_r018",
+        "class_name": "BPSK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_BPSK_24_0",
+        "condition_id": "F1_r018",
+        "class_name": "BPSK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_BPSK_24_1",
+        "condition_id": "F1_r018",
+        "class_name": "BPSK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_BPSK_24_2",
+        "condition_id": "F1_r018",
+        "class_name": "BPSK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_BPSK_24_3",
+        "condition_id": "F1_r018",
+        "class_name": "BPSK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_QPSK_12_0",
+        "condition_id": "F1_r018",
+        "class_name": "QPSK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_QPSK_12_1",
+        "condition_id": "F1_r018",
+        "class_name": "QPSK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_QPSK_12_2",
+        "condition_id": "F1_r018",
+        "class_name": "QPSK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_QPSK_12_3",
+        "condition_id": "F1_r018",
+        "class_name": "QPSK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_QPSK_18_0",
+        "condition_id": "F1_r018",
+        "class_name": "QPSK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_QPSK_18_1",
+        "condition_id": "F1_r018",
+        "class_name": "QPSK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_QPSK_18_2",
+        "condition_id": "F1_r018",
+        "class_name": "QPSK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_QPSK_18_3",
+        "condition_id": "F1_r018",
+        "class_name": "QPSK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_QPSK_24_0",
+        "condition_id": "F1_r018",
+        "class_name": "QPSK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_QPSK_24_1",
+        "condition_id": "F1_r018",
+        "class_name": "QPSK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_QPSK_24_2",
+        "condition_id": "F1_r018",
+        "class_name": "QPSK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_QPSK_24_3",
+        "condition_id": "F1_r018",
+        "class_name": "QPSK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_8PSK_12_0",
+        "condition_id": "F1_r018",
+        "class_name": "8PSK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_8PSK_12_1",
+        "condition_id": "F1_r018",
+        "class_name": "8PSK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_8PSK_12_2",
+        "condition_id": "F1_r018",
+        "class_name": "8PSK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_8PSK_12_3",
+        "condition_id": "F1_r018",
+        "class_name": "8PSK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_8PSK_18_0",
+        "condition_id": "F1_r018",
+        "class_name": "8PSK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_8PSK_18_1",
+        "condition_id": "F1_r018",
+        "class_name": "8PSK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_8PSK_18_2",
+        "condition_id": "F1_r018",
+        "class_name": "8PSK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_8PSK_18_3",
+        "condition_id": "F1_r018",
+        "class_name": "8PSK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_8PSK_24_0",
+        "condition_id": "F1_r018",
+        "class_name": "8PSK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_8PSK_24_1",
+        "condition_id": "F1_r018",
+        "class_name": "8PSK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_8PSK_24_2",
+        "condition_id": "F1_r018",
+        "class_name": "8PSK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_8PSK_24_3",
+        "condition_id": "F1_r018",
+        "class_name": "8PSK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_16QAM_12_0",
+        "condition_id": "F1_r018",
+        "class_name": "16QAM",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_16QAM_12_1",
+        "condition_id": "F1_r018",
+        "class_name": "16QAM",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_16QAM_12_2",
+        "condition_id": "F1_r018",
+        "class_name": "16QAM",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_16QAM_12_3",
+        "condition_id": "F1_r018",
+        "class_name": "16QAM",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_16QAM_18_0",
+        "condition_id": "F1_r018",
+        "class_name": "16QAM",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_16QAM_18_1",
+        "condition_id": "F1_r018",
+        "class_name": "16QAM",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_16QAM_18_2",
+        "condition_id": "F1_r018",
+        "class_name": "16QAM",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_16QAM_18_3",
+        "condition_id": "F1_r018",
+        "class_name": "16QAM",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_16QAM_24_0",
+        "condition_id": "F1_r018",
+        "class_name": "16QAM",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_16QAM_24_1",
+        "condition_id": "F1_r018",
+        "class_name": "16QAM",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_16QAM_24_2",
+        "condition_id": "F1_r018",
+        "class_name": "16QAM",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_16QAM_24_3",
+        "condition_id": "F1_r018",
+        "class_name": "16QAM",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_32QAM_12_0",
+        "condition_id": "F1_r018",
+        "class_name": "32QAM",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_32QAM_12_1",
+        "condition_id": "F1_r018",
+        "class_name": "32QAM",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_32QAM_12_2",
+        "condition_id": "F1_r018",
+        "class_name": "32QAM",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_32QAM_12_3",
+        "condition_id": "F1_r018",
+        "class_name": "32QAM",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_32QAM_18_0",
+        "condition_id": "F1_r018",
+        "class_name": "32QAM",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_32QAM_18_1",
+        "condition_id": "F1_r018",
+        "class_name": "32QAM",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_32QAM_18_2",
+        "condition_id": "F1_r018",
+        "class_name": "32QAM",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_32QAM_18_3",
+        "condition_id": "F1_r018",
+        "class_name": "32QAM",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_32QAM_24_0",
+        "condition_id": "F1_r018",
+        "class_name": "32QAM",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_32QAM_24_1",
+        "condition_id": "F1_r018",
+        "class_name": "32QAM",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_32QAM_24_2",
+        "condition_id": "F1_r018",
+        "class_name": "32QAM",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_32QAM_24_3",
+        "condition_id": "F1_r018",
+        "class_name": "32QAM",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_64QAM_12_0",
+        "condition_id": "F1_r018",
+        "class_name": "64QAM",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_64QAM_12_1",
+        "condition_id": "F1_r018",
+        "class_name": "64QAM",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_64QAM_12_2",
+        "condition_id": "F1_r018",
+        "class_name": "64QAM",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_64QAM_12_3",
+        "condition_id": "F1_r018",
+        "class_name": "64QAM",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_64QAM_18_0",
+        "condition_id": "F1_r018",
+        "class_name": "64QAM",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_64QAM_18_1",
+        "condition_id": "F1_r018",
+        "class_name": "64QAM",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_64QAM_18_2",
+        "condition_id": "F1_r018",
+        "class_name": "64QAM",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_64QAM_18_3",
+        "condition_id": "F1_r018",
+        "class_name": "64QAM",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_64QAM_24_0",
+        "condition_id": "F1_r018",
+        "class_name": "64QAM",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_64QAM_24_1",
+        "condition_id": "F1_r018",
+        "class_name": "64QAM",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_64QAM_24_2",
+        "condition_id": "F1_r018",
+        "class_name": "64QAM",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_64QAM_24_3",
+        "condition_id": "F1_r018",
+        "class_name": "64QAM",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_128QAM_12_0",
+        "condition_id": "F1_r018",
+        "class_name": "128QAM",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_128QAM_12_1",
+        "condition_id": "F1_r018",
+        "class_name": "128QAM",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_128QAM_12_2",
+        "condition_id": "F1_r018",
+        "class_name": "128QAM",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_128QAM_12_3",
+        "condition_id": "F1_r018",
+        "class_name": "128QAM",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_128QAM_18_0",
+        "condition_id": "F1_r018",
+        "class_name": "128QAM",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_128QAM_18_1",
+        "condition_id": "F1_r018",
+        "class_name": "128QAM",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_128QAM_18_2",
+        "condition_id": "F1_r018",
+        "class_name": "128QAM",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_128QAM_18_3",
+        "condition_id": "F1_r018",
+        "class_name": "128QAM",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_128QAM_24_0",
+        "condition_id": "F1_r018",
+        "class_name": "128QAM",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_128QAM_24_1",
+        "condition_id": "F1_r018",
+        "class_name": "128QAM",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_128QAM_24_2",
+        "condition_id": "F1_r018",
+        "class_name": "128QAM",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_128QAM_24_3",
+        "condition_id": "F1_r018",
+        "class_name": "128QAM",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_GMSK_12_0",
+        "condition_id": "F1_r018",
+        "class_name": "GMSK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_GMSK_12_1",
+        "condition_id": "F1_r018",
+        "class_name": "GMSK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_GMSK_12_2",
+        "condition_id": "F1_r018",
+        "class_name": "GMSK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_GMSK_12_3",
+        "condition_id": "F1_r018",
+        "class_name": "GMSK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_GMSK_18_0",
+        "condition_id": "F1_r018",
+        "class_name": "GMSK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_GMSK_18_1",
+        "condition_id": "F1_r018",
+        "class_name": "GMSK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_GMSK_18_2",
+        "condition_id": "F1_r018",
+        "class_name": "GMSK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_GMSK_18_3",
+        "condition_id": "F1_r018",
+        "class_name": "GMSK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_GMSK_24_0",
+        "condition_id": "F1_r018",
+        "class_name": "GMSK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_GMSK_24_1",
+        "condition_id": "F1_r018",
+        "class_name": "GMSK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_GMSK_24_2",
+        "condition_id": "F1_r018",
+        "class_name": "GMSK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_GMSK_24_3",
+        "condition_id": "F1_r018",
+        "class_name": "GMSK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_OQPSK_12_0",
+        "condition_id": "F1_r018",
+        "class_name": "OQPSK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_OQPSK_12_1",
+        "condition_id": "F1_r018",
+        "class_name": "OQPSK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_OQPSK_12_2",
+        "condition_id": "F1_r018",
+        "class_name": "OQPSK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_OQPSK_12_3",
+        "condition_id": "F1_r018",
+        "class_name": "OQPSK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_OQPSK_18_0",
+        "condition_id": "F1_r018",
+        "class_name": "OQPSK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_OQPSK_18_1",
+        "condition_id": "F1_r018",
+        "class_name": "OQPSK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_OQPSK_18_2",
+        "condition_id": "F1_r018",
+        "class_name": "OQPSK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_OQPSK_18_3",
+        "condition_id": "F1_r018",
+        "class_name": "OQPSK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F1_r018_OQPSK_24_0",
+        "condition_id": "F1_r018",
+        "class_name": "OQPSK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_OQPSK_24_1",
+        "condition_id": "F1_r018",
+        "class_name": "OQPSK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_OQPSK_24_2",
+        "condition_id": "F1_r018",
+        "class_name": "OQPSK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F1_r018_OQPSK_24_3",
+        "condition_id": "F1_r018",
+        "class_name": "OQPSK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_4ASK_12_0",
+        "condition_id": "F2_r007",
+        "class_name": "4ASK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_4ASK_12_1",
+        "condition_id": "F2_r007",
+        "class_name": "4ASK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_4ASK_12_2",
+        "condition_id": "F2_r007",
+        "class_name": "4ASK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_4ASK_12_3",
+        "condition_id": "F2_r007",
+        "class_name": "4ASK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_4ASK_18_0",
+        "condition_id": "F2_r007",
+        "class_name": "4ASK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_4ASK_18_1",
+        "condition_id": "F2_r007",
+        "class_name": "4ASK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_4ASK_18_2",
+        "condition_id": "F2_r007",
+        "class_name": "4ASK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_4ASK_18_3",
+        "condition_id": "F2_r007",
+        "class_name": "4ASK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_4ASK_24_0",
+        "condition_id": "F2_r007",
+        "class_name": "4ASK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_4ASK_24_1",
+        "condition_id": "F2_r007",
+        "class_name": "4ASK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_4ASK_24_2",
+        "condition_id": "F2_r007",
+        "class_name": "4ASK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_4ASK_24_3",
+        "condition_id": "F2_r007",
+        "class_name": "4ASK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_8ASK_12_0",
+        "condition_id": "F2_r007",
+        "class_name": "8ASK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_8ASK_12_1",
+        "condition_id": "F2_r007",
+        "class_name": "8ASK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_8ASK_12_2",
+        "condition_id": "F2_r007",
+        "class_name": "8ASK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_8ASK_12_3",
+        "condition_id": "F2_r007",
+        "class_name": "8ASK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_8ASK_18_0",
+        "condition_id": "F2_r007",
+        "class_name": "8ASK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_8ASK_18_1",
+        "condition_id": "F2_r007",
+        "class_name": "8ASK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_8ASK_18_2",
+        "condition_id": "F2_r007",
+        "class_name": "8ASK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_8ASK_18_3",
+        "condition_id": "F2_r007",
+        "class_name": "8ASK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_8ASK_24_0",
+        "condition_id": "F2_r007",
+        "class_name": "8ASK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_8ASK_24_1",
+        "condition_id": "F2_r007",
+        "class_name": "8ASK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_8ASK_24_2",
+        "condition_id": "F2_r007",
+        "class_name": "8ASK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_8ASK_24_3",
+        "condition_id": "F2_r007",
+        "class_name": "8ASK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_BPSK_12_0",
+        "condition_id": "F2_r007",
+        "class_name": "BPSK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_BPSK_12_1",
+        "condition_id": "F2_r007",
+        "class_name": "BPSK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_BPSK_12_2",
+        "condition_id": "F2_r007",
+        "class_name": "BPSK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_BPSK_12_3",
+        "condition_id": "F2_r007",
+        "class_name": "BPSK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_BPSK_18_0",
+        "condition_id": "F2_r007",
+        "class_name": "BPSK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_BPSK_18_1",
+        "condition_id": "F2_r007",
+        "class_name": "BPSK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_BPSK_18_2",
+        "condition_id": "F2_r007",
+        "class_name": "BPSK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_BPSK_18_3",
+        "condition_id": "F2_r007",
+        "class_name": "BPSK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_BPSK_24_0",
+        "condition_id": "F2_r007",
+        "class_name": "BPSK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_BPSK_24_1",
+        "condition_id": "F2_r007",
+        "class_name": "BPSK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_BPSK_24_2",
+        "condition_id": "F2_r007",
+        "class_name": "BPSK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_BPSK_24_3",
+        "condition_id": "F2_r007",
+        "class_name": "BPSK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_QPSK_12_0",
+        "condition_id": "F2_r007",
+        "class_name": "QPSK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_QPSK_12_1",
+        "condition_id": "F2_r007",
+        "class_name": "QPSK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_QPSK_12_2",
+        "condition_id": "F2_r007",
+        "class_name": "QPSK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_QPSK_12_3",
+        "condition_id": "F2_r007",
+        "class_name": "QPSK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_QPSK_18_0",
+        "condition_id": "F2_r007",
+        "class_name": "QPSK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_QPSK_18_1",
+        "condition_id": "F2_r007",
+        "class_name": "QPSK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_QPSK_18_2",
+        "condition_id": "F2_r007",
+        "class_name": "QPSK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_QPSK_18_3",
+        "condition_id": "F2_r007",
+        "class_name": "QPSK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_QPSK_24_0",
+        "condition_id": "F2_r007",
+        "class_name": "QPSK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_QPSK_24_1",
+        "condition_id": "F2_r007",
+        "class_name": "QPSK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_QPSK_24_2",
+        "condition_id": "F2_r007",
+        "class_name": "QPSK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_QPSK_24_3",
+        "condition_id": "F2_r007",
+        "class_name": "QPSK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_8PSK_12_0",
+        "condition_id": "F2_r007",
+        "class_name": "8PSK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_8PSK_12_1",
+        "condition_id": "F2_r007",
+        "class_name": "8PSK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_8PSK_12_2",
+        "condition_id": "F2_r007",
+        "class_name": "8PSK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_8PSK_12_3",
+        "condition_id": "F2_r007",
+        "class_name": "8PSK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_8PSK_18_0",
+        "condition_id": "F2_r007",
+        "class_name": "8PSK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_8PSK_18_1",
+        "condition_id": "F2_r007",
+        "class_name": "8PSK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_8PSK_18_2",
+        "condition_id": "F2_r007",
+        "class_name": "8PSK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_8PSK_18_3",
+        "condition_id": "F2_r007",
+        "class_name": "8PSK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_8PSK_24_0",
+        "condition_id": "F2_r007",
+        "class_name": "8PSK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_8PSK_24_1",
+        "condition_id": "F2_r007",
+        "class_name": "8PSK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_8PSK_24_2",
+        "condition_id": "F2_r007",
+        "class_name": "8PSK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_8PSK_24_3",
+        "condition_id": "F2_r007",
+        "class_name": "8PSK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_16QAM_12_0",
+        "condition_id": "F2_r007",
+        "class_name": "16QAM",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_16QAM_12_1",
+        "condition_id": "F2_r007",
+        "class_name": "16QAM",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_16QAM_12_2",
+        "condition_id": "F2_r007",
+        "class_name": "16QAM",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_16QAM_12_3",
+        "condition_id": "F2_r007",
+        "class_name": "16QAM",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_16QAM_18_0",
+        "condition_id": "F2_r007",
+        "class_name": "16QAM",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_16QAM_18_1",
+        "condition_id": "F2_r007",
+        "class_name": "16QAM",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_16QAM_18_2",
+        "condition_id": "F2_r007",
+        "class_name": "16QAM",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_16QAM_18_3",
+        "condition_id": "F2_r007",
+        "class_name": "16QAM",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_16QAM_24_0",
+        "condition_id": "F2_r007",
+        "class_name": "16QAM",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_16QAM_24_1",
+        "condition_id": "F2_r007",
+        "class_name": "16QAM",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_16QAM_24_2",
+        "condition_id": "F2_r007",
+        "class_name": "16QAM",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_16QAM_24_3",
+        "condition_id": "F2_r007",
+        "class_name": "16QAM",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_32QAM_12_0",
+        "condition_id": "F2_r007",
+        "class_name": "32QAM",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_32QAM_12_1",
+        "condition_id": "F2_r007",
+        "class_name": "32QAM",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_32QAM_12_2",
+        "condition_id": "F2_r007",
+        "class_name": "32QAM",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_32QAM_12_3",
+        "condition_id": "F2_r007",
+        "class_name": "32QAM",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_32QAM_18_0",
+        "condition_id": "F2_r007",
+        "class_name": "32QAM",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_32QAM_18_1",
+        "condition_id": "F2_r007",
+        "class_name": "32QAM",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_32QAM_18_2",
+        "condition_id": "F2_r007",
+        "class_name": "32QAM",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_32QAM_18_3",
+        "condition_id": "F2_r007",
+        "class_name": "32QAM",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_32QAM_24_0",
+        "condition_id": "F2_r007",
+        "class_name": "32QAM",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_32QAM_24_1",
+        "condition_id": "F2_r007",
+        "class_name": "32QAM",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_32QAM_24_2",
+        "condition_id": "F2_r007",
+        "class_name": "32QAM",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_32QAM_24_3",
+        "condition_id": "F2_r007",
+        "class_name": "32QAM",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_64QAM_12_0",
+        "condition_id": "F2_r007",
+        "class_name": "64QAM",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_64QAM_12_1",
+        "condition_id": "F2_r007",
+        "class_name": "64QAM",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_64QAM_12_2",
+        "condition_id": "F2_r007",
+        "class_name": "64QAM",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_64QAM_12_3",
+        "condition_id": "F2_r007",
+        "class_name": "64QAM",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_64QAM_18_0",
+        "condition_id": "F2_r007",
+        "class_name": "64QAM",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_64QAM_18_1",
+        "condition_id": "F2_r007",
+        "class_name": "64QAM",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_64QAM_18_2",
+        "condition_id": "F2_r007",
+        "class_name": "64QAM",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_64QAM_18_3",
+        "condition_id": "F2_r007",
+        "class_name": "64QAM",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_64QAM_24_0",
+        "condition_id": "F2_r007",
+        "class_name": "64QAM",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_64QAM_24_1",
+        "condition_id": "F2_r007",
+        "class_name": "64QAM",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_64QAM_24_2",
+        "condition_id": "F2_r007",
+        "class_name": "64QAM",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_64QAM_24_3",
+        "condition_id": "F2_r007",
+        "class_name": "64QAM",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_128QAM_12_0",
+        "condition_id": "F2_r007",
+        "class_name": "128QAM",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_128QAM_12_1",
+        "condition_id": "F2_r007",
+        "class_name": "128QAM",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_128QAM_12_2",
+        "condition_id": "F2_r007",
+        "class_name": "128QAM",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_128QAM_12_3",
+        "condition_id": "F2_r007",
+        "class_name": "128QAM",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_128QAM_18_0",
+        "condition_id": "F2_r007",
+        "class_name": "128QAM",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_128QAM_18_1",
+        "condition_id": "F2_r007",
+        "class_name": "128QAM",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_128QAM_18_2",
+        "condition_id": "F2_r007",
+        "class_name": "128QAM",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_128QAM_18_3",
+        "condition_id": "F2_r007",
+        "class_name": "128QAM",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_128QAM_24_0",
+        "condition_id": "F2_r007",
+        "class_name": "128QAM",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_128QAM_24_1",
+        "condition_id": "F2_r007",
+        "class_name": "128QAM",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_128QAM_24_2",
+        "condition_id": "F2_r007",
+        "class_name": "128QAM",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_128QAM_24_3",
+        "condition_id": "F2_r007",
+        "class_name": "128QAM",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_GMSK_12_0",
+        "condition_id": "F2_r007",
+        "class_name": "GMSK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_GMSK_12_1",
+        "condition_id": "F2_r007",
+        "class_name": "GMSK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_GMSK_12_2",
+        "condition_id": "F2_r007",
+        "class_name": "GMSK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_GMSK_12_3",
+        "condition_id": "F2_r007",
+        "class_name": "GMSK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_GMSK_18_0",
+        "condition_id": "F2_r007",
+        "class_name": "GMSK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_GMSK_18_1",
+        "condition_id": "F2_r007",
+        "class_name": "GMSK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_GMSK_18_2",
+        "condition_id": "F2_r007",
+        "class_name": "GMSK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_GMSK_18_3",
+        "condition_id": "F2_r007",
+        "class_name": "GMSK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_GMSK_24_0",
+        "condition_id": "F2_r007",
+        "class_name": "GMSK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_GMSK_24_1",
+        "condition_id": "F2_r007",
+        "class_name": "GMSK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_GMSK_24_2",
+        "condition_id": "F2_r007",
+        "class_name": "GMSK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_GMSK_24_3",
+        "condition_id": "F2_r007",
+        "class_name": "GMSK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_OQPSK_12_0",
+        "condition_id": "F2_r007",
+        "class_name": "OQPSK",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_OQPSK_12_1",
+        "condition_id": "F2_r007",
+        "class_name": "OQPSK",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_OQPSK_12_2",
+        "condition_id": "F2_r007",
+        "class_name": "OQPSK",
+        "snr_db": 12.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_OQPSK_12_3",
+        "condition_id": "F2_r007",
+        "class_name": "OQPSK",
+        "snr_db": 12.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_OQPSK_18_0",
+        "condition_id": "F2_r007",
+        "class_name": "OQPSK",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_OQPSK_18_1",
+        "condition_id": "F2_r007",
+        "class_name": "OQPSK",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_OQPSK_18_2",
+        "condition_id": "F2_r007",
+        "class_name": "OQPSK",
+        "snr_db": 18.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_OQPSK_18_3",
+        "condition_id": "F2_r007",
+        "class_name": "OQPSK",
+        "snr_db": 18.0,
+        "recording_index": 3
+      },
+      {
+        "recording_id": "final_F2_r007_OQPSK_24_0",
+        "condition_id": "F2_r007",
+        "class_name": "OQPSK",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_OQPSK_24_1",
+        "condition_id": "F2_r007",
+        "class_name": "OQPSK",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_OQPSK_24_2",
+        "condition_id": "F2_r007",
+        "class_name": "OQPSK",
+        "snr_db": 24.0,
+        "recording_index": 2
+      },
+      {
+        "recording_id": "final_F2_r007_OQPSK_24_3",
+        "condition_id": "F2_r007",
+        "class_name": "OQPSK",
+        "snr_db": 24.0,
+        "recording_index": 3
+      }
+    ],
+    "controls": [
+      {
+        "recording_id": "final_F1_r018_AM-DSB-WC_12_0",
+        "condition_id": "F1_r018",
+        "class_name": "AM-DSB-WC",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_AM-DSB-WC_12_1",
+        "condition_id": "F1_r018",
+        "class_name": "AM-DSB-WC",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_AM-DSB-WC_18_0",
+        "condition_id": "F1_r018",
+        "class_name": "AM-DSB-WC",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_AM-DSB-WC_18_1",
+        "condition_id": "F1_r018",
+        "class_name": "AM-DSB-WC",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_AM-DSB-WC_24_0",
+        "condition_id": "F1_r018",
+        "class_name": "AM-DSB-WC",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_AM-DSB-WC_24_1",
+        "condition_id": "F1_r018",
+        "class_name": "AM-DSB-WC",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_FM_12_0",
+        "condition_id": "F1_r018",
+        "class_name": "FM",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_FM_12_1",
+        "condition_id": "F1_r018",
+        "class_name": "FM",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_FM_18_0",
+        "condition_id": "F1_r018",
+        "class_name": "FM",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_FM_18_1",
+        "condition_id": "F1_r018",
+        "class_name": "FM",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F1_r018_FM_24_0",
+        "condition_id": "F1_r018",
+        "class_name": "FM",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F1_r018_FM_24_1",
+        "condition_id": "F1_r018",
+        "class_name": "FM",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_AM-DSB-WC_12_0",
+        "condition_id": "F2_r007",
+        "class_name": "AM-DSB-WC",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_AM-DSB-WC_12_1",
+        "condition_id": "F2_r007",
+        "class_name": "AM-DSB-WC",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_AM-DSB-WC_18_0",
+        "condition_id": "F2_r007",
+        "class_name": "AM-DSB-WC",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_AM-DSB-WC_18_1",
+        "condition_id": "F2_r007",
+        "class_name": "AM-DSB-WC",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_AM-DSB-WC_24_0",
+        "condition_id": "F2_r007",
+        "class_name": "AM-DSB-WC",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_AM-DSB-WC_24_1",
+        "condition_id": "F2_r007",
+        "class_name": "AM-DSB-WC",
+        "snr_db": 24.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_FM_12_0",
+        "condition_id": "F2_r007",
+        "class_name": "FM",
+        "snr_db": 12.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_FM_12_1",
+        "condition_id": "F2_r007",
+        "class_name": "FM",
+        "snr_db": 12.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_FM_18_0",
+        "condition_id": "F2_r007",
+        "class_name": "FM",
+        "snr_db": 18.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_FM_18_1",
+        "condition_id": "F2_r007",
+        "class_name": "FM",
+        "snr_db": 18.0,
+        "recording_index": 1
+      },
+      {
+        "recording_id": "final_F2_r007_FM_24_0",
+        "condition_id": "F2_r007",
+        "class_name": "FM",
+        "snr_db": 24.0,
+        "recording_index": 0
+      },
+      {
+        "recording_id": "final_F2_r007_FM_24_1",
+        "condition_id": "F2_r007",
+        "class_name": "FM",
+        "snr_db": 24.0,
+        "recording_index": 1
+      }
+    ],
+    "n_digital_recordings": 264,
+    "n_control_recordings": 24,
+    "n_digital_grid_windows": 2112,
+    "n_control_grid_windows": 192
+  },
+  "modes": [
+    "grid",
+    "oracle",
+    "fixed2p4",
+    "blind"
+  ],
+  "isolation": {
+    "final_conditions_disjoint_from_dev": true,
+    "final_rates_disjoint_from_dev": true,
+    "seed_namespace_disjoint_from_dev": true,
+    "final_iq_generated": false,
+    "final_windows_scored": 0,
+    "scoring_script_rejects_final_split": true
+  },
+  "note": "本阶段只登记终验条件与种子；不生成、不查看、不评分终验 IQ。终验由协调者另行启动。"
+}

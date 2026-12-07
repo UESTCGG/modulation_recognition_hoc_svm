@@ -35,6 +35,20 @@ def create_radioml2018_feature_modules() -> Dict[str, Callable]:
     }
 
 
+def create_radioml2018_hybrid_modules() -> Dict[str, Callable]:
+    """Return lazy factories for hybrid tree nodes.
+
+    The factory only imports torch-backed QAM code when a frame actually
+    routes into the hybrid node, so old SVM-only models keep loading
+    without torch/GPU objects.
+    """
+    def _qam_iq_hybrid(config, model_dir):
+        from src.classification.qam_hybrid_node import QAMHybridNodeRuntime
+        return QAMHybridNodeRuntime(config, model_dir)
+
+    return {'qam_iq_hybrid': _qam_iq_hybrid}
+
+
 def load_radioml2018_classifier(filepath: str):
     """Load a RadioML 2018 model with its matching feature extractors."""
     from src.classification.hierarchical import HierarchicalClassifier
@@ -42,4 +56,5 @@ def load_radioml2018_classifier(filepath: str):
     return HierarchicalClassifier.load(
         filepath,
         feature_modules=create_radioml2018_feature_modules(),
+        hybrid_modules=create_radioml2018_hybrid_modules(),
     )

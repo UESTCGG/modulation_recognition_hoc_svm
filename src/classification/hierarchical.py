@@ -1,9 +1,10 @@
 """
 分层调制识别分类器（Hierarchical SVM + Rule Classifier）
 
-支持两种节点类型：
+支持三种节点类型：
   - 'rule': 阈值规则节点（包络检测、谱对称性、载波检测），无训练
   - 'svm': SVM 节点，使用 scikit-learn SVC，自动 GridSearch
+  - 'hybrid': 外部运行时节点（如 QAM IQ 混合判决），经典模型中只存纯配置
 
 支持两个数据集：
   - RML2016 11 类（TREE_CONFIG_2016）
@@ -299,6 +300,8 @@ class HierarchicalClassifier:
         feature_modules: Optional[Dict[str, Callable]] = None,
         modulation_types: Optional[List[str]] = None,
         svm_kwargs: Optional[Dict] = None,
+        hybrid_modules: Optional[Dict[str, Callable]] = None,
+        model_dir: Optional[str] = None,
     ):
         """
         Parameters
@@ -312,6 +315,11 @@ class HierarchicalClassifier:
             调制类型有序列表（从 config 读取）
         svm_kwargs : dict, optional
             SVM 默认参数（kernel, class_weight, random_state 等）
+        hybrid_modules : dict of str -> callable, optional
+            混合节点运行时工厂，签名为 factory(config, model_dir)。
+            只有预测路由进入混合节点时才会调用。
+        model_dir : str, optional
+            模型目录；混合节点的相对 checkpoint 路径以此为基准。
         """
         self.tree_config = tree_config
         self.feature_modules = feature_modules or {}
@@ -321,6 +329,11 @@ class HierarchicalClassifier:
             'class_weight': 'balanced',
             'random_state': 42,
         }
+        self.hybrid_modules = hybrid_modules or {}
+        self.model_dir = (os.path.abspath(model_dir)
+                          if model_dir is not None else None)
+        # 每个混合节点只创建一个运行时；QAMHybrid85 内部只加载一次权重。
+        self._hybrid_runtimes: Dict[str, object] = {}
 
         # ---- 构建标签映射 ----
         self.leaf_to_mod_idx: Dict[str, int] = {}
@@ -535,6 +548,10 @@ class HierarchicalClassifier:
                 do_grid_search, param_grid, cv_folds, verbose,
             )
 
+        elif node_type == 'hybrid':
+            # 混合节点不拟合 SVM；经典模型只登记纯配置和类名到孩子索引映射。
+            self._register_hybrid_node(node_name, node, children, verbose)
+
         else:
             raise ValueError(f"未知节点类型: {node_type}")
 
@@ -736,6 +753,49 @@ class HierarchicalClassifier:
                   f"样本={X_node.shape[0]:>5d} 特征={n_feat:>2d} "
                   f"类别={label_desc}")
 
+    def _register_hybrid_node(
+        self,
+        node_name: str,
+        node: Dict,
+        children: List[str],
+        verbose: bool,
+    ):
+        """登记混合节点纯配置；不训练、不加载外部权重。"""
+        from .qam_hybrid_node import (
+            build_qam_class_to_child,
+            validate_hybrid_config,
+        )
+
+        hybrid_config = node.get('hybrid')
+        if not isinstance(hybrid_config, dict):
+            raise ValueError(
+                f"[{node_name}] type='hybrid' 但缺少纯配置字段 'hybrid'")
+        kind = hybrid_config.get('kind')
+        if kind not in self.hybrid_modules:
+            raise ValueError(
+                f"[{node_name}] 未提供混合节点运行时工厂: {kind!r}；"
+                "训练/加载时必须传入 hybrid_modules")
+        # 训练阶段只校验结构；checkpoint 文件在保存/加载时强制校验。
+        validate_hybrid_config(
+            hybrid_config, self.model_dir, check_checkpoint=False)
+        class_names = hybrid_config.get('class_names') or hybrid_config.get(
+            'gate_config', {}).get('class_names')
+        class_to_child = build_qam_class_to_child(
+            children, self.tree_config, class_names)
+
+        self.node_classifiers[node_name] = {
+            'type': 'hybrid',
+            'kind': str(kind),
+            'config': hybrid_config,
+            'class_names': list(class_names),
+            'class_to_child': class_to_child,
+            'children': children,
+        }
+        if verbose:
+            print(f"  [{node_name:>12s}] {node['name']:<20s} "
+                  f"类型=hybrid 类别={list(class_names)} "
+                  f"映射={class_to_child}")
+
     # ---------------------------------------------------------------
     # 预测
     # ---------------------------------------------------------------
@@ -769,8 +829,20 @@ class HierarchicalClassifier:
 
         directory = os.path.dirname(os.path.abspath(filepath))
         os.makedirs(directory, exist_ok=True)
+        self.model_dir = directory
+        has_hybrid = any(
+            info.get('type') == 'hybrid'
+            for info in self.node_classifiers.values()
+        )
+        if has_hybrid:
+            # 保存前强制校验相对 checkpoint 存在且 SHA 匹配；禁止绝对路径。
+            from .qam_hybrid_node import validate_hybrid_config
+            for node_name, info in self.node_classifiers.items():
+                if info.get('type') == 'hybrid':
+                    validate_hybrid_config(
+                        info['config'], directory, check_checkpoint=True)
         payload = {
-            'format_version': 1,
+            'format_version': 2 if has_hybrid else 1,
             'tree_config': self.tree_config,
             'modulation_types': self.modulation_types,
             'svm_kwargs': self.svm_kwargs,
@@ -799,23 +871,116 @@ class HierarchicalClassifier:
         cls,
         filepath: str,
         feature_modules: Optional[Dict[str, Callable]] = None,
+        hybrid_modules: Optional[Dict[str, Callable]] = None,
     ) -> 'HierarchicalClassifier':
-        """Load a saved classifier, supplying its runtime feature functions."""
-        payload = joblib.load(filepath)
-        if payload.get('format_version') != 1:
-            raise ValueError(f"不支持的分层模型格式版本: {payload.get('format_version')}")
+        """Load a saved classifier, supplying its runtime feature functions.
 
+        format_version 1（旧 SVM 模型）与 2（含混合节点纯配置）都接受。
+        混合节点的 checkpoint 在加载时按模型目录解析并校验 SHA；PyTorch
+        运行时仍延迟到第一次路由进入该节点时才加载。
+        """
+        payload = joblib.load(filepath)
+        version = payload.get('format_version')
+        if version not in (1, 2):
+            raise ValueError(f"不支持的分层模型格式版本: {version}")
+
+        model_dir = os.path.dirname(os.path.abspath(filepath))
         classifier = cls(
             tree_config=payload['tree_config'],
             feature_modules=feature_modules,
             modulation_types=payload['modulation_types'],
             svm_kwargs=payload['svm_kwargs'],
+            hybrid_modules=hybrid_modules,
+            model_dir=model_dir,
         )
         classifier.node_classifiers = payload['node_classifiers']
         classifier.training_times = payload['training_times']
         classifier.total_training_time = payload['total_training_time']
         classifier.is_trained = True
+
+        if version >= 2:
+            from .qam_hybrid_node import validate_hybrid_config
+            for node_name, info in classifier.node_classifiers.items():
+                if info.get('type') == 'hybrid':
+                    validate_hybrid_config(
+                        info['config'], model_dir, check_checkpoint=True)
         return classifier
+
+    def _get_hybrid_runtime(self, node_name: str):
+        """按节点创建唯一运行时；同一模型/节点只加载一次。"""
+        if node_name in self._hybrid_runtimes:
+            return self._hybrid_runtimes[node_name]
+        info = self.node_classifiers.get(node_name)
+        if info is None or info.get('type') != 'hybrid':
+            raise ValueError(f"[{node_name}] 不是混合节点")
+        kind = info.get('kind')
+        factory = self.hybrid_modules.get(kind)
+        if factory is None:
+            raise RuntimeError(
+                f"[{node_name}] 未提供混合节点运行时工厂 {kind!r}；"
+                "请通过标准 loader（load_radioml2018_classifier）加载新模型"
+            )
+        if self.model_dir is None:
+            raise RuntimeError(
+                f"[{node_name}] 缺少模型目录，无法解析相对 checkpoint 路径")
+        runtime = factory(info['config'], self.model_dir)
+        self._hybrid_runtimes[node_name] = runtime
+        return runtime
+
+    def _map_hybrid_names(self, node_name: str, names) -> np.ndarray:
+        info = self.node_classifiers[node_name]
+        mapping = info['class_to_child']
+        out = np.empty(len(names), dtype=np.int32)
+        for i, name in enumerate(names):
+            key = str(name)
+            if key not in mapping:
+                raise RuntimeError(
+                    f"[{node_name}] 混合节点返回未知类别 {key!r}；"
+                    f"允许类别 {list(mapping)}")
+            out[i] = int(mapping[key])
+        return out
+
+    def _predict_node_children(
+        self,
+        node_name: str,
+        X: np.ndarray,
+        clf_info: Optional[Dict] = None,
+    ) -> np.ndarray:
+        """返回当前节点每个样本的孩子索引（不递归）。"""
+        if clf_info is None:
+            clf_info = self.node_classifiers[node_name]
+        node_type = clf_info['type']
+        if node_type == 'passthrough':
+            return np.full(
+                X.shape[0], clf_info['child_for_all'], dtype=np.int32)
+        if node_type == 'rule':
+            rule_func = clf_info['rule_func']
+            return rule_func(X, **clf_info['rule_params'])
+        if node_type == 'svm':
+            X_feat = self._extract_selected_features(
+                X, clf_info['feature_names'])
+            return clf_info['classifier'].predict(X_feat)
+        if node_type == 'hybrid':
+            runtime = self._get_hybrid_runtime(node_name)
+            names = runtime.predict_names(X)
+            return self._map_hybrid_names(node_name, names)
+        raise ValueError(f"未知分类器类型: {node_type}")
+
+    def _predict_node_children_with_details(
+        self,
+        node_name: str,
+        X: np.ndarray,
+        clf_info: Optional[Dict] = None,
+    ):
+        """同 ``_predict_node_children``，混合节点额外返回原始输出。"""
+        if clf_info is None:
+            clf_info = self.node_classifiers[node_name]
+        if clf_info['type'] != 'hybrid':
+            return self._predict_node_children(node_name, X, clf_info), None
+        runtime = self._get_hybrid_runtime(node_name)
+        out = runtime.predict(X)
+        child_preds = self._map_hybrid_names(node_name, out['final_names'])
+        return child_preds, out
 
     def _batch_predict(self, node_name: str, X: np.ndarray) -> np.ndarray:
         """
@@ -823,6 +988,7 @@ class HierarchicalClassifier:
 
         - Rule 节点：直接调用规则函数（使用 IQ 数据）
         - SVM 节点：先提取特征，再调用 SVM 预测
+        - Hybrid 节点：交给外部运行时（如 QAM 混合判决）
         - 叶子节点：返回对应调制类型索引
         """
         node = self.tree_config[node_name]
@@ -844,19 +1010,8 @@ class HierarchicalClassifier:
             return self._batch_predict(child_name, X)
 
         children = clf_info['children']
-
-        if clf_info['type'] == 'rule':
-            # 规则节点：直接对 IQ 数据调用规则函数
-            rule_func = clf_info['rule_func']
-            rule_params = clf_info['rule_params']
-            child_preds = rule_func(X, **rule_params)
-        elif clf_info['type'] == 'svm':
-            # SVM 节点：提取特征后预测
-            feature_names = clf_info['feature_names']
-            X_feat = self._extract_selected_features(X, feature_names)
-            child_preds = clf_info['classifier'].predict(X_feat)
-        else:
-            raise ValueError(f"未知分类器类型: {clf_info['type']}")
+        child_preds = self._predict_node_children(
+            node_name, X, clf_info)
 
         # ---- 按预测结果路由到子节点 ----
         final_preds = np.full(X.shape[0], -1, dtype=np.int32)
@@ -868,11 +1023,127 @@ class HierarchicalClassifier:
 
         return final_preds
 
+    def predict_detailed(self, X: np.ndarray) -> Dict:
+        """一次递归预测并返回逐帧路由轨迹。
+
+        返回
+        ----
+        final_pred : (n,) int32
+        node_visited : {node: (n,) bool}
+        node_child_pred : {node: (n,) int32}，未到达处为 -1
+        hybrid : {node: {final_pred, final_names, branch, iq_pred,
+                         iq_names, reasons, amplitude_pred}}
+        所有数组均与输入批次顺序一一对应。
+        """
+        if not self.is_trained:
+            raise RuntimeError("模型尚未训练，请先调用 train()")
+        n = len(X)
+        trace = {
+            'final_pred': np.full(n, -1, dtype=np.int32),
+            'node_visited': {},
+            'node_child_pred': {},
+            'hybrid': {},
+        }
+        self._batch_predict_detailed(
+            'root', X, np.arange(n, dtype=np.int64), trace)
+        return trace
+
+    def _batch_predict_detailed(
+        self,
+        node_name: str,
+        X: np.ndarray,
+        positions: np.ndarray,
+        trace: Dict,
+    ) -> np.ndarray:
+        node = self.tree_config[node_name]
+        n_total = len(trace['final_pred'])
+
+        if node.get('leaf', False):
+            trace['node_visited'].setdefault(
+                node_name, np.zeros(n_total, dtype=bool))[positions] = True
+            mod_idx = self.leaf_to_mod_idx.get(node_name, -1)
+            trace['final_pred'][positions] = mod_idx
+            return trace['final_pred']
+
+        clf_info = self.node_classifiers.get(node_name)
+        if clf_info is None:
+            first_leaf = sorted(self._node_leaves[node_name])[0]
+            return self._batch_predict_detailed(
+                first_leaf, X, positions, trace)
+
+        trace['node_visited'].setdefault(
+            node_name, np.zeros(n_total, dtype=bool))[positions] = True
+        trace['node_child_pred'].setdefault(
+            node_name, np.full(n_total, -1, dtype=np.int32))
+
+        if clf_info['type'] == 'passthrough':
+            child_name = clf_info['children'][clf_info['child_for_all']]
+            trace['node_child_pred'][node_name][positions] = \
+                clf_info['child_for_all']
+            return self._batch_predict_detailed(
+                child_name, X, positions, trace)
+
+        children = clf_info['children']
+        child_preds, details = self._predict_node_children_with_details(
+            node_name, X, clf_info)
+        trace['node_child_pred'][node_name][positions] = child_preds
+
+        if details is not None:
+            hybrid_trace = trace['hybrid'].setdefault(node_name, {
+                'final_pred': np.full(n_total, -1, dtype=np.int32),
+                'final_names': np.full(n_total, '', dtype=object),
+                'branch': np.full(n_total, '', dtype=object),
+                'iq_pred': np.full(n_total, -1, dtype=np.int32),
+                'iq_names': np.full(n_total, '', dtype=object),
+                'reasons': np.full(n_total, '', dtype=object),
+                'amplitude_pred': np.full(n_total, -1, dtype=np.int32),
+            })
+            final = np.asarray(details['final_pred'], dtype=np.int32)
+            iq_pred = np.asarray(details['iq_pred'], dtype=np.int32)
+            class_names = list(details['class_names'])
+            hybrid_trace['final_pred'][positions] = final
+            hybrid_trace['final_names'][positions] = np.asarray(
+                details['final_names'], dtype=object)
+            hybrid_trace['branch'][positions] = np.asarray(
+                details['branch'], dtype=object)
+            hybrid_trace['iq_pred'][positions] = iq_pred
+            hybrid_trace['iq_names'][positions] = np.asarray(
+                [class_names[int(i)] for i in iq_pred], dtype=object)
+            hybrid_trace['reasons'][positions] = np.asarray(
+                details['reasons'], dtype=object)
+            amp_pred = np.full(len(X), -1, dtype=np.int32)
+            for j, amp in enumerate(details.get('amplitude') or []):
+                if amp is not None and amp.get('pred_idx') is not None:
+                    amp_pred[j] = int(amp['pred_idx'])
+            hybrid_trace['amplitude_pred'][positions] = amp_pred
+
+        for child_idx, child_name in enumerate(children):
+            mask = child_preds == child_idx
+            if mask.sum() > 0:
+                self._batch_predict_detailed(
+                    child_name, X[mask], positions[mask], trace)
+        return trace['final_pred']
+
+    def predict_hybrid_node(self, node_name: str, X: np.ndarray) -> Dict:
+        """正式评估用：直接对指定混合节点跑原始 IQ，不经过上游路由。"""
+        if not self.is_trained:
+            raise RuntimeError("模型尚未训练，请先调用 train()")
+        info = self.node_classifiers.get(node_name)
+        if info is None or info.get('type') != 'hybrid':
+            raise ValueError(f"[{node_name}] 不是混合节点")
+        runtime = self._get_hybrid_runtime(node_name)
+        return runtime.predict(X)
+
     # ---------------------------------------------------------------
     # 评估
     # ---------------------------------------------------------------
 
-    def evaluate(self, X_test: np.ndarray, y_test: np.ndarray) -> Dict:
+    def evaluate(
+        self,
+        X_test: np.ndarray,
+        y_test: np.ndarray,
+        return_trace: bool = False,
+    ) -> Dict:
         """
         评估每一层的准确率和最终准确率。
 
@@ -882,6 +1153,8 @@ class HierarchicalClassifier:
             测试 IQ 数据
         y_test : np.ndarray, shape (n_samples,)
             测试标签（调制类型索引）
+        return_trace : bool, default=False
+            是否在结果中附带逐帧路由轨迹（混合节点评估需要）
 
         Returns
         -------
@@ -889,13 +1162,15 @@ class HierarchicalClassifier:
             包含 'overall_accuracy', 'overall_f1',
             'layer_accuracies', 'classification_report'
         """
-        y_pred = self.predict(X_test)
+        trace = self.predict_detailed(X_test)
+        y_pred = trace['final_pred']
 
         overall_acc = accuracy_score(y_test, y_pred)
         overall_f1 = f1_score(y_test, y_pred, average='weighted', zero_division=0)
 
         report_str = classification_report(
             y_test, y_pred,
+            labels=np.arange(len(self.modulation_types)),
             target_names=self.modulation_types,
             zero_division=0,
         )
@@ -908,9 +1183,47 @@ class HierarchicalClassifier:
             'layer_distribution': {},
         }
 
-        self._evaluate_layers('root', X_test, y_test, results)
-
+        self._evaluate_layers_from_trace(trace, y_test, results)
+        if return_trace:
+            results['trace'] = trace
         return results
+
+    def _evaluate_layers_from_trace(
+        self,
+        trace: Dict,
+        y: np.ndarray,
+        results: Dict,
+    ):
+        """从一次 ``predict_detailed`` 的路由轨迹统计各层表现。"""
+        for node_name, node in self.tree_config.items():
+            if node.get('leaf', False):
+                continue
+            clf_info = self.node_classifiers.get(node_name)
+            if clf_info is None:
+                continue
+            visited = trace['node_visited'].get(node_name)
+            layer_pred = trace['node_child_pred'].get(node_name)
+            if visited is None or layer_pred is None:
+                continue
+
+            label_map = self._get_node_label_map(node_name)
+            y_layer = np.full(len(y), -1, dtype=np.int32)
+            for mod_idx, child_idx in label_map.items():
+                y_layer[y == mod_idx] = child_idx
+
+            valid_mask = visited & (y_layer >= 0)
+            if valid_mask.sum() < 2:
+                continue
+
+            acc = accuracy_score(
+                y_layer[valid_mask], layer_pred[valid_mask])
+            results['layer_accuracies'][node_name] = float(acc)
+
+            dist = {}
+            for child_idx, child_name in enumerate(clf_info['children']):
+                dist[child_name] = int(np.sum(
+                    visited & (layer_pred == child_idx)))
+            results['layer_distribution'][node_name] = dist
 
     def _evaluate_layers(
         self,
@@ -921,7 +1234,10 @@ class HierarchicalClassifier:
         parent_pred: Optional[np.ndarray] = None,
     ):
         """
-        递归评估每一层的预测准确率。
+        递归评估每一层的预测准确率（兼容旧调用）。
+
+        新代码优先使用 ``evaluate(return_trace=True)``，避免混合节点
+        重复推理；本方法保留给外部直接调用。
         """
         node = self.tree_config[node_name]
         if node.get('leaf', False):
@@ -944,18 +1260,10 @@ class HierarchicalClassifier:
 
         # ---- 获取该层的预测 ----
         children = clf_info['children']
-
-        if clf_info['type'] == 'passthrough':
-            layer_pred = np.full(len(y), clf_info['child_for_all'], dtype=np.int32)
-        elif clf_info['type'] == 'rule':
-            rule_func = clf_info['rule_func']
-            rule_params = clf_info['rule_params']
-            layer_pred = rule_func(X, **rule_params)
-        elif clf_info['type'] == 'svm':
-            feature_names = clf_info['feature_names']
-            X_feat = self._extract_selected_features(X, feature_names)
-            layer_pred = clf_info['classifier'].predict(X_feat)
-        else:
+        try:
+            layer_pred = self._predict_node_children(
+                node_name, X, clf_info)
+        except ValueError:
             return
 
         # 评估该层

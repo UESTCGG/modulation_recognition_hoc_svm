@@ -1,5 +1,32 @@
 # RML2018 调制识别分层 SVM 分类器
 
+## 本分支基线
+
+`13class-training` 的基线是 `dual-domain-v1`。同一个 13 类模型接收每帧 1,024 个原始复 IQ 样点，CPU 推理保留 QAM 幅度门控。RadioML Q15 固定测试为 5,084/5,720，新增多速率数字终验为 1,989/2,112。
+
+- [分支实验与混淆矩阵档案](docs/dual_domain_baseline.html)
+- [双域模型 C ABI](docs/RADIOML2018_API_DUAL_DOMAIN.md)
+- [正式验收摘要](results/digital_dual_domain/formal/formal_summary.json)与[发布包重放结果](results/digital_dual_domain/release_zip_verification.json)
+
+使用 Python 检查冻结模型，或输入形状为 `(N, 2, 1024)` 的 Float32 NPY 批量推理。
+
+```powershell
+python deployment/infer_dual_domain.py --check
+python deployment/infer_dual_domain.py --input iq.npy
+```
+
+在 Windows x64 的 Python 3.11 环境重建发布包。冻结权重、配置和 DLL 随仓库提供。
+
+```powershell
+python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -r deployment/requirements-dual-domain-build.txt
+python deployment/build_package_dual_domain.py
+```
+
+完整独立重放需要外部正式 Q15 向量和 RadioML HDF5。命令与原始验收口径见分支档案。
+
+## 原分层 SVM
+
 基于分层 SVM + 多域特征提取的自动调制识别系统，支持 RML2018 23类调制信号识别。
 
 ## 特征提取架构

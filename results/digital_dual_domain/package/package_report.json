@@ -1,0 +1,292 @@
+{
+  "schema": "dual_domain.package.report.v1",
+  "created_at": "2026-12-07T10:23:52+08:00",
+  "package_name": "radioml2018-13class-dual-domain-hybrid",
+  "status": "PASS",
+  "freeze_basis": {
+    "formal_summary": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\formal\\formal_summary.json",
+    "formal_summary_sha256": "3f02e898e4f88f8117c86cac256aa96eea8b39262776479111980baa97b606b5",
+    "freeze_manifest_sha256": "637a12f32ba62fc9da29060ea0bc25f0ce1581635a5013ef0e895f88e9d61144",
+    "acceptance_protocol_sha256": "9ba906709483df8dc741075b8977496243b3a0b85c6d51ebcb2f88c037292e4f",
+    "gates": {
+      "rml_val_float": true,
+      "rml_val_q15": true,
+      "rml_test_q15": true,
+      "mr_fresh_digital": true,
+      "mr_original_digital": true
+    },
+    "threshold_recompute": "PASS (RML>=0.80, multirate>0.80, passed=true)",
+    "source_files_checked": 44,
+    "class_order": [
+      "4ASK",
+      "8ASK",
+      "BPSK",
+      "QPSK",
+      "8PSK",
+      "16QAM",
+      "32QAM",
+      "64QAM",
+      "128QAM",
+      "AM-DSB-WC",
+      "FM",
+      "GMSK",
+      "OQPSK"
+    ],
+    "model": "CPU / raw / cache=False"
+  },
+  "artifacts": {
+    "zip": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\dist\\radioml2018-13class-dual-domain-hybrid-windows-x64.zip",
+      "size_bytes": 195387936,
+      "sha256": "ab9b322f5e473fc246a05d80306141b4b521946030006aa84661a0a94e29016d"
+    },
+    "worker_exe": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\dist\\radioml2018-13class-dual-domain-hybrid\\worker\\radioml2018_infer.exe",
+      "size_bytes": 39882562,
+      "sha256": "1a6f8887362d051d26c32a40a2bb0b9f6c16ff421eae9e98a0be01f4faec9657"
+    },
+    "dll": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\dist\\radioml2018-13class-dual-domain-hybrid\\radioml2018_api.dll",
+      "size_bytes": 57067,
+      "sha256": "4753dea45225640cff6f1b2847b1e968a546df187d0568ddec427dfe506d8611"
+    },
+    "header": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\dist\\radioml2018-13class-dual-domain-hybrid\\include\\radioml2018_api.h",
+      "size_bytes": 1372,
+      "sha256": "836fff1ce7dedc33f833e994c8bcbc35299cb2212e9d99973b458bec699392d4"
+    },
+    "checkpoint": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\dist\\radioml2018-13class-dual-domain-hybrid\\models\\digital_dual_domain\\digital_dual_domain_final.pt",
+      "size_bytes": 11680535,
+      "sha256": "fd8885d4c6f4ef6e708c45144222d74c6a78a9ebc1baa060ff6295267944077f"
+    },
+    "sidecar": {
+      "config": {
+        "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\dist\\radioml2018-13class-dual-domain-hybrid\\models\\digital_dual_domain\\digital80_candidate_config.json",
+        "size_bytes": 11998,
+        "sha256": "7f4a43f0368744f2e46632505cfe771bdbf6cefa37ff7c02dd70533128ece023"
+      },
+      "qam_gate": {
+        "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\dist\\radioml2018-13class-dual-domain-hybrid\\models\\digital_dual_domain\\qam_gate_config.json",
+        "size_bytes": 3080,
+        "sha256": "859b9bd067475fd4f00f5ebd291831e278dc42b13f044e2dedd78da70e48ecd7"
+      },
+      "model_manifest": {
+        "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\dist\\radioml2018-13class-dual-domain-hybrid\\models\\digital_dual_domain\\model_manifest.json",
+        "size_bytes": 6788,
+        "sha256": "8ae4d393741c411d13185a1e644fe45995eb6a6dce1208654a3bd2b7b8848d3c"
+      }
+    },
+    "readme": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\dist\\radioml2018-13class-dual-domain-hybrid\\PACKAGE_README.txt",
+      "size_bytes": 6860,
+      "sha256": "632384fcc393ac5235d3127a39928b424ba8be959d021a37d73a74e9d91bfd6f"
+    },
+    "api_doc": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\dist\\radioml2018-13class-dual-domain-hybrid\\RADIOML2018_API.md",
+      "size_bytes": 13338,
+      "sha256": "78740d04fcd06c83799671cb625d2c7f9a9f42af1f00c36f8c7c9663a0730672"
+    }
+  },
+  "package_stats": {
+    "file_count": 2574,
+    "total_bytes": 528180777
+  },
+  "old_packages_untouched": true,
+  "commands_and_return_codes": [
+    {
+      "step": "冻结依据预核对",
+      "cmd": "python -I C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\_precheck_freeze.py",
+      "return_code": 0
+    },
+    {
+      "step": "源级入口自检",
+      "cmd": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\build\\radioml2018_digital80_hybrid\\venv\\Scripts\\python.exe deployment/infer_dual_domain.py --check --model-dir models/digital_dual_domain",
+      "return_code": 0,
+      "evidence": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\worker_source_check.json"
+    },
+    {
+      "step": "源级验收窗与尺度探测",
+      "cmd": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\build\\radioml2018_digital80_hybrid\\venv\\Scripts\\python.exe -I C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\_source_windows_probe.py",
+      "return_code": 0,
+      "result": {
+        "n": 104,
+        "match_frozen": 104,
+        "scale_x2": 104,
+        "scale_half": 104
+      }
+    },
+    {
+      "step": "包构建（PyInstaller+组装+ZIP）",
+      "cmd": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\build\\radioml2018_digital80_hybrid\\venv\\Scripts\\python.exe C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\deployment\\build_package_dual_domain.py --force",
+      "return_code": 0,
+      "log": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\build_console.log"
+    },
+    {
+      "step": "独立解压",
+      "cmd": "python -I -c 'zipfile.testzip + extractall' 到 C:\\Users\\59825\\AppData\\Roaming\\orca\\chat-scratch\\b10bde3b161300d8332d93f31bfb63d9\\dual_smoke_20261207_101750",
+      "return_code": 0,
+      "extracted_files": 2574
+    },
+    {
+      "step": "解压包冒烟（worker NPY / DLL npy / 默认Q15 / scaled Q15 ×1、×2、×0.5 / convert / 非法参数）",
+      "cmd": "env -i SYSTEMROOT=... PATH=C:\\Windows\\System32 CUDA_VISIBLE_DEVICES= \"\" C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\build\\radioml2018_digital80_hybrid\\venv\\Scripts\\python.exe -I scripts/verify_dual_domain_package.py --package-dir <独立解压目录> --formal-summary results/digital_dual_domain/formal/formal_summary.json --out-dir results/digital_dual_domain/package/smoke_extracted",
+      "return_code": 0,
+      "evidence": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\smoke_extracted\\smoke_record.json"
+    }
+  ],
+  "smoke_result": {
+    "passed": true,
+    "interfaces": {
+      "worker_npy": {
+        "n": 104,
+        "match_frozen": 104,
+        "match_default": 0
+      },
+      "dll_npy": {
+        "n": 104,
+        "match_frozen": 104,
+        "match_default": 104
+      },
+      "dll_i16": {
+        "n": 104,
+        "match_frozen": 104,
+        "match_default": 104
+      },
+      "dll_scaled_default": {
+        "n": 104,
+        "match_frozen": 104,
+        "match_default": 104
+      },
+      "dll_scaled_x2": {
+        "n": 104,
+        "match_frozen": 104,
+        "match_default": 104
+      },
+      "dll_scaled_half": {
+        "n": 104,
+        "match_frozen": 104,
+        "match_default": 104
+      }
+    },
+    "single_window_calls": 6,
+    "coverage": {
+      "qam_windows": 32,
+      "analog_windows": 16,
+      "domains": [
+        "RadioML",
+        "multirate"
+      ],
+      "single_calls": 6
+    },
+    "api_version": "1.1.0",
+    "convert_exact": true,
+    "invalid_arg_rc": 1,
+    "worker_check": {
+      "frontend": "raw",
+      "device": "cpu",
+      "cache_enabled": false,
+      "frame_len": 1024,
+      "checkpoint_sha256": "fd8885d4c6f4ef6e708c45144222d74c6a78a9ebc1baa060ff6295267944077f",
+      "qam_gate_sha256": "859b9bd067475fd4f00f5ebd291831e278dc42b13f044e2dedd78da70e48ecd7",
+      "config_sha256": "7f4a43f0368744f2e46632505cfe771bdbf6cefa37ff7c02dd70533128ece023",
+      "manifest_sha256": "8ae4d393741c411d13185a1e644fe45995eb6a6dce1208654a3bd2b7b8848d3c",
+      "predict_params": [
+        "X"
+      ],
+      "predict_detailed_params": [
+        "X"
+      ],
+      "model_dir": "C:\\Users\\59825\\AppData\\Roaming\\orca\\chat-scratch\\b10bde3b161300d8332d93f31bfb63d9\\dual_smoke_20261207_101750\\radioml2018-13class-dual-domain-hybrid\\models\\digital_dual_domain"
+    },
+    "note": "104 个登记验收窗（RadioML 与多速率两域、13 类全覆盖、含 QAM 32 窗与非 QAM）在全部六种接口上 100% 复现冻结 pred_name；×2/×0.5 尺度与默认 Q15 预测一致；单窗调用同样复现冻结误判窗（16QAM 窗→128QAM、128QAM 窗→64QAM），证明复现的是冻结预测序列而非真值标签。"
+  },
+  "release_hygiene": {
+    "test_vectors_and_per_window_evidence_in_package": false,
+    "source_domain_metadata_or_second_model_in_inference": false,
+    "dev_python_or_gpu_required": false,
+    "notes": "推理唯一输入为 1024 点 IQ（predict(X)）；包内无 .npz/.h5/逐窗证据；冒烟证据全部位于 results 下；模型按包内相对路径加载，任意工作目录验证通过；未提交、未推送；旧包、旧模型、验收证据保持原字节。"
+  },
+  "evidence_files": {
+    "api_doc_source": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\docs\\RADIOML2018_API_DUAL_DOMAIN.md",
+      "sha256": "78740d04fcd06c83799671cb625d2c7f9a9f42af1f00c36f8c7c9663a0730672",
+      "size_bytes": 13338
+    },
+    "build_console_log": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\build_console.log",
+      "sha256": "10d296c1fc5b30c5a2c365c9b23a535d4427f878afc6a205d1092e2130fc9e71",
+      "size_bytes": 25977
+    },
+    "build_record": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\build_record.json",
+      "sha256": "bf917f236bdac6d1d0f9c91501299943b58021763c9e3932896428af280e39ee",
+      "size_bytes": 14794
+    },
+    "build_script": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\deployment\\build_package_dual_domain.py",
+      "sha256": "1802faea3867f1488b18e186f3b97efcb04f44eddee729f6fc1fdb06617c7f0b",
+      "size_bytes": 24015
+    },
+    "freeze_verification": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\freeze_verification.json",
+      "sha256": "aee6d58ed24b181d0c0e2633406a87ced8421520989233dd52f63c8678a535a6",
+      "size_bytes": 8384
+    },
+    "install_manifest": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\install_manifest.json",
+      "sha256": "c2e827f9997aebc4417615edeb83b5e7472b53d0b3c60edcb1acbab3955583a5",
+      "size_bytes": 508036
+    },
+    "package_sha256": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\package_sha256.json",
+      "sha256": "1264aa0e78c9d609e4504f04b60e16788661e76a0a25ad0eab49d1e37b964707",
+      "size_bytes": 2495
+    },
+    "precheck_script": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\_precheck_freeze.py",
+      "sha256": "236f0fd38d3c5918ac1be87eed7ea89f7896ad1373cb08a1353738be89ca5f8b",
+      "size_bytes": 4978
+    },
+    "readme_source": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\deployment\\PACKAGE_README_DUAL_DOMAIN.txt",
+      "sha256": "632384fcc393ac5235d3127a39928b424ba8be959d021a37d73a74e9d91bfd6f",
+      "size_bytes": 6860
+    },
+    "smoke_console_log": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\smoke_console.log",
+      "sha256": "8c77cd219cd6a1373172394c64a021f6f2b2ebf7d93bd9b8ec0521be8d00843e",
+      "size_bytes": 837
+    },
+    "smoke_per_window_csv": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\smoke_extracted\\smoke_per_window.csv",
+      "sha256": "de92390b65d6e22f4b39c308d350683bc1464128adf407f755a7687cdaa873e4",
+      "size_bytes": 6986
+    },
+    "smoke_record": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\smoke_extracted\\smoke_record.json",
+      "sha256": "0388175fd334039e14a8ae88bce9523dd9eef863f5cf216061455b3c9ab95995",
+      "size_bytes": 6627
+    },
+    "smoke_script": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\scripts\\verify_dual_domain_package.py",
+      "sha256": "b228caceb280b66a2797758580b49cd1b9c6819fe868b6202f397a11a888a3e9",
+      "size_bytes": 22005
+    },
+    "source_windows_probe": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\source_windows_probe.json",
+      "sha256": "1d0ed6e8e0fc485f49664d3d8d010c574070f3c6f988e8ec654b635066a86e5a",
+      "size_bytes": 2500
+    },
+    "worker_entry": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\deployment\\infer_dual_domain.py",
+      "sha256": "7bf585c714509d58da76d543cdc551d7842ab592e09c11f5033c81cb1114362a",
+      "size_bytes": 8896
+    },
+    "worker_source_check": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital_dual_domain\\package\\worker_source_check.json",
+      "sha256": "5f81d84a8181917d6cd199b5d328d32e0bf16d6ba18a3f8b26cceb582bffb447",
+      "size_bytes": 3929
+    }
+  }
+}

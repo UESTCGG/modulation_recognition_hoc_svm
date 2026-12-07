@@ -1,0 +1,42 @@
+{
+  "schema": "digital_dual_domain.acceptance_protocol.v1",
+  "threshold": {
+    "rml_min_accuracy": 0.8,
+    "multirate_strictly_above": 0.8
+  },
+  "rml_counts": {
+    "train": 20020,
+    "val": 2860,
+    "test": 5720
+  },
+  "rml_row_ids_sha256": {
+    "train": "a779e7a56fa7fe0e935df04505303e7f9900ccbec8e03094f956514f4b17c4c1",
+    "val": "556f52b34a7c3cd1929feab44b890534d011111ae29d365154cc16b5efa6f83a",
+    "test": "a75d434124433a9d08ff2c857fa10a1c722538f67f21e19464af95806146f16b"
+  },
+  "rml_split_sha256": "4998e8457d03cadddd6ae822b50b17283ce60d05d6a8bae6d013ce3dc988c1b9",
+  "rml_fingerprints_sha256": "b8499ee7160cc517df5c2ad7b2391f542748bfeb8c233cddf7419572843d1b4c",
+  "rml_q15_peak_when_attenuated": 0.9,
+  "multirate_registry_sha256": "985be6de1b29467e88cdcde554175b7a8230f6cb6e99a60f86f9deab2eda3bb6",
+  "previous_formal_summary_sha256": "a0d0ad8ec3bcc52bf7c0619f05706e0d83f3881a379949ed7bf6cd17fb7aeecd",
+  "multirate_conditions": {
+    "F1_r018": {
+      "fs_hz": 4800000.0,
+      "rs_hz": 864000.0,
+      "rho": 0.18,
+      "label": "final unseen 0.18 cycles/sample"
+    },
+    "F2_r007": {
+      "fs_hz": 4000000.0,
+      "rs_hz": 280000.0,
+      "rho": 0.07,
+      "label": "final low-side 0.07 cycles/sample"
+    }
+  },
+  "fresh_recording_index_offset": 820000,
+  "fresh_recording_seeds_sha256": "04a70d439980bf1e539436c6498fc8f61c8124c23a1cfbc938c7587ff66d86c5",
+  "multirate_counts": {
+    "digital": 2112,
+    "controls": 192
+  }
+}

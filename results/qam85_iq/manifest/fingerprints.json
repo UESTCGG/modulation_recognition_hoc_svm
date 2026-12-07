@@ -1,0 +1,54 @@
+{
+  "all13": {
+    "train": {
+      "n": 20020,
+      "row_ids_sha256": "a779e7a56fa7fe0e935df04505303e7f9900ccbec8e03094f956514f4b17c4c1",
+      "x_raw_sha256": "36aa81e745652949be53147178bff16072af091b63a6298f71301abd8890e78a"
+    },
+    "val": {
+      "n": 2860,
+      "row_ids_sha256": "556f52b34a7c3cd1929feab44b890534d011111ae29d365154cc16b5efa6f83a",
+      "x_raw_sha256": "ff8ea077a9fa07d3bb21792edf1b21c7150b2770b4ddcae17890315799fa58de"
+    },
+    "test": {
+      "n": 5720,
+      "row_ids_sha256": "a75d434124433a9d08ff2c857fa10a1c722538f67f21e19464af95806146f16b",
+      "x_raw_sha256": "341ca7c089f363c2e88ab52749f23cd2b720651691c647aff07a87bfd917c1ff"
+    }
+  },
+  "qam": {
+    "train": {
+      "n": 6160,
+      "row_ids_sha256": "f4d1741ecf8a331c45b25b052c631ac26dbddfd8111ad61d29055cb5e8211856",
+      "x_raw_sha256": "d4c59f6146610bfd8a75877c10f965d77c4c7692d89a0766404272d69813f0bb",
+      "per_class_counts": {
+        "16QAM": 1540,
+        "32QAM": 1540,
+        "64QAM": 1540,
+        "128QAM": 1540
+      }
+    },
+    "val": {
+      "n": 880,
+      "row_ids_sha256": "9e8794acc3ede99bfe601359feeb054edceb46feb6bd37410150cedc709f56d6",
+      "x_raw_sha256": "be2abeb2da2e05a91730a4c5bb84fd2ac06fb65ab83db2214e3cefa8e2775bfb",
+      "per_class_counts": {
+        "16QAM": 220,
+        "32QAM": 220,
+        "64QAM": 220,
+        "128QAM": 220
+      }
+    },
+    "test": {
+      "n": 1760,
+      "row_ids_sha256": "959c897d70d811c9e112339e8d34b5d087e6ff0aa22e8320b83714848d767381",
+      "x_raw_sha256": "a28e1bd2fa7804c5dad387a9721b937be3d5bfc390184540e6139943ea8e24d8",
+      "per_class_counts": {
+        "16QAM": 440,
+        "32QAM": 440,
+        "64QAM": 440,
+        "128QAM": 440
+      }
+    }
+  }
+}

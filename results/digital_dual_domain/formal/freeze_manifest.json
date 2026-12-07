@@ -1,0 +1,132 @@
+{
+  "source_hashes": {
+    "deployment/include/radioml2018_api.h": "836fff1ce7dedc33f833e994c8bcbc35299cb2212e9d99973b458bec699392d4",
+    "deployment/infer_npy.py": "f71180a0a1b350298d09243c62e3493f546c27b34f071e0a5a1df89be89796cf",
+    "deployment/native/radioml2018_api.c": "774dff6aec0aece1a267b6910270eada98faf9494d84d18ca6602f1b3080b1f2",
+    "requirements.txt": "83b2360a0cfa45eb67bb594073c042b20fd3d7c445b08bcaa0440b5bcbd26967",
+    "scripts/accept_digital80.py": "e28e7436584c36dde85cf225bbaf35cd95593cf08a0462c07cb4f277957ee25c",
+    "scripts/accept_digital80_package.py": "30113178546747b11fdaa724bb632cc602bb5aac41c580c688d4881891a4f752",
+    "scripts/digital80_candidate_entry.py": "344140c8aa529a0632e4b92836219616af59c8d442654416043f102a8a511bee",
+    "scripts\\accept_digital_dual_domain.py": "edda47654ac916a4cd22dbc5dfea70faf29da6520e7dc7958ba5106dcfbc5448",
+    "src/__init__.py": "277a2a804af56a38966332d8dcc7d2ccb4d825587cfc4da7f2d3730296cabfe3",
+    "src/classification/__init__.py": "ecc922375fbe5d48751ecf2d6581ee0d2a293f3aea39197faaeb9e90ea1b9c52",
+    "src/classification/digital80_candidate.py": "9de43d951be4804966de9c31b59e0545990e4e790b2357da7c99ecce8ce0dd5e",
+    "src/classification/digital80_multirate.py": "75ec72f157ac45172e8216b3cb0aec30e8f403470ab5e46526469696e496a3c8",
+    "src/classification/hierarchical.py": "05fbe196cf09431d6cb2c6afa15b2854232aa04931797b4f9cc9d6ef464390e4",
+    "src/classification/qam_amplitude.py": "56945e2ad9136423deb980ca73be38d30afb335e6317a2db21b9e6b9100af091",
+    "src/classification/qam_hybrid_85.py": "e42feaa00432363aeecd735573638a1d57370d588cfde21625aece6f9b8e128f",
+    "src/classification/qam_iq_85.py": "0aa84b4becb9261d70f92a54d69a635f9046e7d139737a90569964cf61cb74a0",
+    "src/classification/svm_classifier.py": "bdef64120d66891423d1e2976c1eeefea94975cff931457afb8c888d374a4f6a",
+    "src/data_loading/__init__.py": "a14838e3ce06230c7a8a0e66a75cf34f2a18bea83a86186dd6f6c6e447d0a431",
+    "src/data_loading/dataset.py": "fd50e82b08211423cd4777de1d161915f2eed4ba58f6b9e06f5aa4bc03682716",
+    "src/digital80/config.py": "c2ae8622613c689bcb5d19fde1e35a12fc90e1e41f27cfe484e8423ccee1b9eb",
+    "src/digital80/framing.py": "210518f24aad3fa5469154819ab14f7f8a5ca8ef7416323d6828fbc586a37641",
+    "src/digital80/generator.py": "ee9c99750845653557283fbb40911f0ea03d11b126c5ed5fbb4633b9f61e7464",
+    "src/digital80/io.py": "9b170808384f359106eb5aa5f7ced6d363dbac277826aa8aaa53b1f4099cccab",
+    "src/digital80/metrics.py": "b4c715488317b56597638c59edac26ca208c2afa3d00b40b08995af0bbf88503",
+    "src/feature_extraction/__init__.py": "95984fb44924f2fee33a4544b27bb915cde6e29f0319c71f45f5c13f19cdaadf",
+    "src/feature_extraction/constellation.py": "413c899340daf3e5d52e4fac0da58cb9dbb9ad2e3112fc1fdcf44d9fba901afe",
+    "src/feature_extraction/cumulants.py": "84766466e074fc875dec4eeb7e7eb124bfc31ab9aef82e244b7325428fbfcf91",
+    "src/feature_extraction/cyclostationary.py": "efa644d9d8ebab85aa4321380ac6cf9a55e274c41276c83db42656d484ed1f17",
+    "src/feature_extraction/envelope.py": "8546b8d202ab7cc65e510d35a2ae49744bf7c4ba778393071f6285a6532fa4c2",
+    "src/feature_extraction/hoc.py": "530531de010ded071a52c30396dbda5d0a13d69a5382cc83bff4718a2676d9c0",
+    "src/feature_extraction/instantaneous.py": "8b31087e7709595b2c26fd1d77b3119cb0bb34c8d9d0acc23ca130b0512133ec",
+    "src/feature_extraction/psk_c80_features.py": "d92137322438395a62ad4f7499197480a8378e433207d80a199d51cfbec3bd5f",
+    "src/feature_extraction/psk_features.py": "9a4aaaa9eb3cb367fd9df819ab4bacd6a48638adbc66c561ca3bc706807c11c8",
+    "src/feature_extraction/psk_trimmed.py": "aecbd0ad33fc789a369f3ae0d31880d5ee954558c6d6b0f18f9fd120b5da186e",
+    "src/feature_extraction/ring_visibility.py": "937c4d6845ca47af44904384cb82d9e8d4c57ffa279a7ca409cb46c2fa99d713",
+    "src/feature_extraction/selectors.py": "5fc05c786849e5ad9853fc6a60c2ae3ce6fe7d3695ce15c4ed338cf76b24f445",
+    "src/feature_extraction/spectral.py": "48e605b7c97989767784a808a884e603127bae5fcfcebcf51fc5be387a008be2",
+    "src/feature_extraction/trajectory.py": "86dcbb63f239c4876d1804a371b6db501cc3f50ab3ff50e40f9f35e4b1d9f4bd",
+    "src/preprocessing/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/preprocessing/qam_capture.py": "a54f5856751a8eef5914ea4bdb3ab9d41c0fd97bef41713180a7ef62c7ba3121",
+    "src/preprocessing/qam_frame_85.py": "d12db61c8cee7665f31465d128ed33046b3127a1e1ab5f520d9fe5ae6375d287",
+    "src/preprocessing/qam_synthetic_85.py": "4404477f8ef11e102dcf63c6fc24d5e24c95f63f3f149b1c854fd19cc3522a5b",
+    "src/preprocessing/qam_timing_85.py": "919bc7a86cf5f0ec7e0dafd5e077c45588607e955329114d60c66ff64e5f5e6c",
+    "src/preprocessing/symbol_sync.py": "bfe04feb09fd491f49c0c95a01839c4a0f2b054d709baf56c066e1b0f318275d"
+  },
+  "protocol": {
+    "schema": "digital_dual_domain.acceptance_protocol.v1",
+    "threshold": {
+      "rml_min_accuracy": 0.8,
+      "multirate_strictly_above": 0.8
+    },
+    "rml_counts": {
+      "train": 20020,
+      "val": 2860,
+      "test": 5720
+    },
+    "rml_row_ids_sha256": {
+      "train": "a779e7a56fa7fe0e935df04505303e7f9900ccbec8e03094f956514f4b17c4c1",
+      "val": "556f52b34a7c3cd1929feab44b890534d011111ae29d365154cc16b5efa6f83a",
+      "test": "a75d434124433a9d08ff2c857fa10a1c722538f67f21e19464af95806146f16b"
+    },
+    "rml_split_sha256": "4998e8457d03cadddd6ae822b50b17283ce60d05d6a8bae6d013ce3dc988c1b9",
+    "rml_fingerprints_sha256": "b8499ee7160cc517df5c2ad7b2391f542748bfeb8c233cddf7419572843d1b4c",
+    "rml_q15_peak_when_attenuated": 0.9,
+    "multirate_registry_sha256": "985be6de1b29467e88cdcde554175b7a8230f6cb6e99a60f86f9deab2eda3bb6",
+    "previous_formal_summary_sha256": "a0d0ad8ec3bcc52bf7c0619f05706e0d83f3881a379949ed7bf6cd17fb7aeecd",
+    "multirate_conditions": {
+      "F1_r018": {
+        "fs_hz": 4800000.0,
+        "rs_hz": 864000.0,
+        "rho": 0.18,
+        "label": "final unseen 0.18 cycles/sample"
+      },
+      "F2_r007": {
+        "fs_hz": 4000000.0,
+        "rs_hz": 280000.0,
+        "rho": 0.07,
+        "label": "final low-side 0.07 cycles/sample"
+      }
+    },
+    "fresh_recording_index_offset": 820000,
+    "fresh_recording_seeds_sha256": "04a70d439980bf1e539436c6498fc8f61c8124c23a1cfbc938c7587ff66d86c5",
+    "multirate_counts": {
+      "digital": 2112,
+      "controls": 192
+    }
+  },
+  "selected_artifacts": {
+    "model": {
+      "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain\\digital_dual_domain_final.pt",
+      "sha256": "fd8885d4c6f4ef6e708c45144222d74c6a78a9ebc1baa060ff6295267944077f",
+      "artifact_hashes": {
+        "digital_dual_domain_final.pt": {
+          "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain\\digital_dual_domain_final.pt",
+          "sha256": "fd8885d4c6f4ef6e708c45144222d74c6a78a9ebc1baa060ff6295267944077f"
+        },
+        "digital80_candidate_config.json": {
+          "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain\\digital80_candidate_config.json",
+          "sha256": "7f4a43f0368744f2e46632505cfe771bdbf6cefa37ff7c02dd70533128ece023"
+        },
+        "qam_gate_config.json": {
+          "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain\\qam_gate_config.json",
+          "sha256": "859b9bd067475fd4f00f5ebd291831e278dc42b13f044e2dedd78da70e48ecd7"
+        },
+        "model_manifest.json": {
+          "path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain\\model_manifest.json",
+          "sha256": "8ae4d393741c411d13185a1e644fe45995eb6a6dce1208654a3bd2b7b8848d3c"
+        }
+      },
+      "frontend": "raw",
+      "device": "cpu",
+      "cache_enabled": false,
+      "classes": [
+        "4ASK",
+        "8ASK",
+        "BPSK",
+        "QPSK",
+        "8PSK",
+        "16QAM",
+        "32QAM",
+        "64QAM",
+        "128QAM",
+        "AM-DSB-WC",
+        "FM",
+        "GMSK",
+        "OQPSK"
+      ]
+    }
+  }
+}

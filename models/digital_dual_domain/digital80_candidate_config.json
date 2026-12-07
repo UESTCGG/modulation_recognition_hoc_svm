@@ -1,0 +1,510 @@
+{
+  "format_version": 1,
+  "kind": "digital80_multirate",
+  "variant": "dual_domain",
+  "checkpoint_path": "digital_dual_domain_final.pt",
+  "checkpoint_sha256": "fd8885d4c6f4ef6e708c45144222d74c6a78a9ebc1baa060ff6295267944077f",
+  "model_kwargs": {
+    "in_ch": 4,
+    "stem_channels": 96,
+    "widths": [
+      64,
+      128,
+      256,
+      256
+    ],
+    "blocks_per_stage": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "dilations": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "dropout": 0.1,
+    "head_dim": 256
+  },
+  "norm_stats": {
+    "mean": [
+      0.00327678257599473,
+      -0.001120593398809433,
+      0.9397833943367004,
+      -9.948042861651629e-05
+    ],
+    "std": [
+      0.7051045894622803,
+      0.7090949416160583,
+      0.34177008271217346,
+      0.19266937673091888
+    ],
+    "channel_names": [
+      "I",
+      "Q",
+      "envelope",
+      "instfreq_over_pi"
+    ],
+    "n_frames": 20000,
+    "seed": 20261206
+  },
+  "class_order": [
+    "4ASK",
+    "8ASK",
+    "BPSK",
+    "QPSK",
+    "8PSK",
+    "16QAM",
+    "32QAM",
+    "64QAM",
+    "128QAM",
+    "AM-DSB-WC",
+    "FM",
+    "GMSK",
+    "OQPSK"
+  ],
+  "family_order": [
+    "digital_ask",
+    "digital_psk",
+    "digital_qam",
+    "digital_gmsk_oqpsk"
+  ],
+  "family_classes": {
+    "digital_ask": [
+      "4ASK",
+      "8ASK"
+    ],
+    "digital_psk": [
+      "BPSK",
+      "QPSK",
+      "8PSK"
+    ],
+    "digital_qam": [
+      "16QAM",
+      "32QAM",
+      "64QAM",
+      "128QAM"
+    ],
+    "digital_gmsk_oqpsk": [
+      "GMSK",
+      "OQPSK"
+    ]
+  },
+  "family_tree_index": {
+    "digital_ask": 0,
+    "digital_psk": 1,
+    "digital_qam": 3,
+    "digital_gmsk_oqpsk": 4
+  },
+  "leaf_tree_index": {
+    "digital_ask": [
+      1,
+      2
+    ],
+    "digital_psk": [
+      0,
+      1,
+      2
+    ],
+    "digital_qam": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "digital_gmsk_oqpsk": [
+      0,
+      1
+    ]
+  },
+  "analog_classes": [
+    "AM-DSB-WC",
+    "FM"
+  ],
+  "best_epoch": 13,
+  "best_dual_score": 0.8947552447552447,
+  "train_config": {
+    "tag": "dual_domain_v1",
+    "seed": 20261207,
+    "epochs": 14,
+    "batch_size": 512,
+    "domain_split": "每批 50% RML + 50% 合成",
+    "syn_per_epoch": 26000,
+    "syn_weight_policy": "rho<0.10→3x, 0.10-0.13→2x; QAM16/32/64/128 → 1.2/1.5/2.0/2.5",
+    "lr": 0.0004,
+    "min_lr": 2e-05,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.0,
+    "grad_clip": 5.0,
+    "warmup_epochs": 0.0,
+    "anchor_weight": 2.0,
+    "rml_per_batch": 224,
+    "rml_ce_scale": 1.0,
+    "l2sp": 0.0,
+    "bn_running_stats_frozen": true,
+    "patience_after_pass": 3,
+    "target": 0.8,
+    "margin": 0.02,
+    "amp": true,
+    "device": "cuda",
+    "loss_weights": {
+      "flat": 0.6,
+      "root": 0.5,
+      "family": 0.8,
+      "leaf": 1.0,
+      "analog": 0.3
+    },
+    "selection_score": "min(RML val overall IQ-only, 合成 val overall IQ-only)；同分看合成低速率切片",
+    "init_checkpoint": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital80_remediation_multirate\\digital80_multirate_final.pt",
+    "init_checkpoint_sha256": "e25293d21c32206e78613d066ec825596772761392dd3244d5167d22eed0ff74",
+    "norm_stats_mode": "keep_init",
+    "rml_manifest_sha256": "4998e8457d03cadddd6ae822b50b17283ce60d05d6a8bae6d013ce3dc988c1b9",
+    "syn_train_npz_sha256": "1d34b2582f0389371b4f8dbb1e579b6220f3f17339f11bb08b24aa233e14892e",
+    "syn_val_npz_sha256": "955b631998c81a0231c18cf43002a162a1a4f9fe83ceb5826de9265e949a4140"
+  },
+  "dataset": {
+    "init_checkpoint": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital80_remediation_multirate\\digital80_multirate_final.pt",
+    "init_checkpoint_sha256": "e25293d21c32206e78613d066ec825596772761392dd3244d5167d22eed0ff74",
+    "syn_train_npz": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital80_remediation\\dataset\\train_frames.npz",
+    "syn_train_npz_sha256": "1d34b2582f0389371b4f8dbb1e579b6220f3f17339f11bb08b24aa233e14892e",
+    "syn_train_frames": 169650,
+    "syn_val_npz": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital80_remediation\\dataset\\val_frames.npz",
+    "syn_val_npz_sha256": "955b631998c81a0231c18cf43002a162a1a4f9fe83ceb5826de9265e949a4140",
+    "syn_val_frames": 5304,
+    "rml_hdf5": "E:\\datasets\\GOLD_XYZ_OSC.0001_1024.hdf5",
+    "rml_manifest": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\qam85_iq\\manifest\\split_all13.npz",
+    "rml_manifest_sha256": "4998e8457d03cadddd6ae822b50b17283ce60d05d6a8bae6d013ce3dc988c1b9",
+    "rml_train_frames": 20020,
+    "rml_val_frames": 2860,
+    "rml_train_snrs": [
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      22.0,
+      24.0,
+      26.0,
+      28.0,
+      30.0
+    ],
+    "rml_val_snrs": [
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      22.0,
+      24.0,
+      26.0,
+      28.0,
+      30.0
+    ],
+    "class_order": [
+      "4ASK",
+      "8ASK",
+      "BPSK",
+      "QPSK",
+      "8PSK",
+      "16QAM",
+      "32QAM",
+      "64QAM",
+      "128QAM",
+      "AM-DSB-WC",
+      "FM",
+      "GMSK",
+      "OQPSK"
+    ],
+    "qam_gate_config_sha256": "859b9bd067475fd4f00f5ebd291831e278dc42b13f044e2dedd78da70e48ecd7",
+    "test_split_read": false
+  },
+  "rml_val_metrics": {
+    "n": 2860,
+    "overall_accuracy": 0.8947552447552447,
+    "digital_n": 2420,
+    "digital_accuracy": 0.8756198347107438,
+    "analog_n": 440,
+    "analog_accuracy": 1.0,
+    "root_accuracy": 1.0,
+    "per_class": {
+      "4ASK": {
+        "n": 220,
+        "correct": 219,
+        "accuracy": 0.9954545454545455
+      },
+      "8ASK": {
+        "n": 220,
+        "correct": 218,
+        "accuracy": 0.990909090909091
+      },
+      "BPSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "QPSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "8PSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "16QAM": {
+        "n": 220,
+        "correct": 143,
+        "accuracy": 0.65
+      },
+      "32QAM": {
+        "n": 220,
+        "correct": 213,
+        "accuracy": 0.9681818181818181
+      },
+      "64QAM": {
+        "n": 220,
+        "correct": 149,
+        "accuracy": 0.6772727272727272
+      },
+      "128QAM": {
+        "n": 220,
+        "correct": 77,
+        "accuracy": 0.35
+      },
+      "AM-DSB-WC": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "FM": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "GMSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "OQPSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      }
+    },
+    "slices": {
+      "high_snr_20_30": {
+        "n": 1555,
+        "accuracy": 0.8996784565916399
+      }
+    }
+  },
+  "rml_val_metrics_q15": {
+    "n": 2860,
+    "overall_accuracy": 0.8947552447552447,
+    "digital_n": 2420,
+    "digital_accuracy": 0.8756198347107438,
+    "analog_n": 440,
+    "analog_accuracy": 1.0,
+    "root_accuracy": 1.0,
+    "per_class": {
+      "4ASK": {
+        "n": 220,
+        "correct": 219,
+        "accuracy": 0.9954545454545455
+      },
+      "8ASK": {
+        "n": 220,
+        "correct": 218,
+        "accuracy": 0.990909090909091
+      },
+      "BPSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "QPSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "8PSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "16QAM": {
+        "n": 220,
+        "correct": 143,
+        "accuracy": 0.65
+      },
+      "32QAM": {
+        "n": 220,
+        "correct": 213,
+        "accuracy": 0.9681818181818181
+      },
+      "64QAM": {
+        "n": 220,
+        "correct": 149,
+        "accuracy": 0.6772727272727272
+      },
+      "128QAM": {
+        "n": 220,
+        "correct": 77,
+        "accuracy": 0.35
+      },
+      "AM-DSB-WC": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "FM": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "GMSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "OQPSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "multirate_val_metrics": {
+    "n": 5304,
+    "overall_accuracy": 0.9404223227752639,
+    "digital_n": 4488,
+    "digital_accuracy": 0.9295900178253119,
+    "analog_n": 816,
+    "analog_accuracy": 1.0,
+    "root_accuracy": 1.0,
+    "per_class": {
+      "4ASK": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      },
+      "8ASK": {
+        "n": 408,
+        "correct": 407,
+        "accuracy": 0.9975490196078431
+      },
+      "BPSK": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      },
+      "QPSK": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      },
+      "8PSK": {
+        "n": 408,
+        "correct": 407,
+        "accuracy": 0.9975490196078431
+      },
+      "16QAM": {
+        "n": 408,
+        "correct": 395,
+        "accuracy": 0.9681372549019608
+      },
+      "32QAM": {
+        "n": 408,
+        "correct": 366,
+        "accuracy": 0.8970588235294118
+      },
+      "64QAM": {
+        "n": 408,
+        "correct": 289,
+        "accuracy": 0.7083333333333334
+      },
+      "128QAM": {
+        "n": 408,
+        "correct": 268,
+        "accuracy": 0.6568627450980392
+      },
+      "AM-DSB-WC": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      },
+      "FM": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      },
+      "GMSK": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      },
+      "OQPSK": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      }
+    },
+    "slices": {
+      "lowrate_slice": {
+        "n": 624,
+        "accuracy": 0.9391025641025641
+      },
+      "qam_all": {
+        "n": 1632,
+        "accuracy": 0.8075980392156863
+      }
+    }
+  },
+  "channel_names": [
+    "I",
+    "Q",
+    "envelope",
+    "instfreq_over_pi"
+  ],
+  "qam_gate": {
+    "path": "qam_gate_config.json",
+    "sha256": "859b9bd067475fd4f00f5ebd291831e278dc42b13f044e2dedd78da70e48ecd7",
+    "source_path": "models\\digital80_remediation_multirate\\qam_gate_config.json",
+    "source_sha256": "859b9bd067475fd4f00f5ebd291831e278dc42b13f044e2dedd78da70e48ecd7",
+    "thresholds": {
+      "n_est_min": 50,
+      "timing_conc_min": 0.0,
+      "r4_min": 0.0,
+      "n_sym_min": 40,
+      "margin_min": 0.01,
+      "sigma_max": 0.08,
+      "phase_quality_min": 0.0,
+      "phase_residual_max": 1000000000.0
+    },
+    "timing_backend": "frame85",
+    "amplitude_starts": "reduced6",
+    "class_names": [
+      "16QAM",
+      "32QAM",
+      "64QAM",
+      "128QAM"
+    ],
+    "note": "QAM 星座幅度门控保持 859b9bd0… 原字节；IQ 分支为本双域候选的 QAM 头。"
+  },
+  "frozen_at": "2026-12-07T09:39:07+08:00",
+  "tag": "dual_domain_v1",
+  "generator_sources": {
+    "config.py": "c2ae8622613c689bcb5d19fde1e35a12fc90e1e41f27cfe484e8423ccee1b9eb",
+    "framing.py": "210518f24aad3fa5469154819ab14f7f8a5ca8ef7416323d6828fbc586a37641",
+    "generator.py": "ee9c99750845653557283fbb40911f0ea03d11b126c5ed5fbb4633b9f61e7464",
+    "io.py": "9b170808384f359106eb5aa5f7ced6d363dbac277826aa8aaa53b1f4099cccab",
+    "metrics.py": "b4c715488317b56597638c59edac26ca208c2afa3d00b40b08995af0bbf88503"
+  },
+  "notes": "双域候选：同一共享分层 IQ 网络同时面向 RadioML 2018 与多速率合成域；RML 输入为原始 Float32 帧（Q15 正比衰减对照另行报告），合成输入为 Q15 往返帧；逐帧复 RMS 归一化后构造 I/Q/包络/相位差 4 通道；推理固定 CPU 可运行、无窗口缓存。"
+}

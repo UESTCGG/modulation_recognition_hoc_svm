@@ -1,0 +1,114 @@
+{
+  "schema": "digital_dual_domain.model_manifest.v1",
+  "created_at": "2026-12-07T09:39:07+08:00",
+  "tag": "dual_domain_v1",
+  "model_dir": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain",
+  "checkpoint_sha256": "fd8885d4c6f4ef6e708c45144222d74c6a78a9ebc1baa060ff6295267944077f",
+  "candidate_config_path": "digital80_candidate_config.json",
+  "candidate_config_sha256": "7f4a43f0368744f2e46632505cfe771bdbf6cefa37ff7c02dd70533128ece023",
+  "qam_gate_config_sha256": "859b9bd067475fd4f00f5ebd291831e278dc42b13f044e2dedd78da70e48ecd7",
+  "qam_gate_source_sha256": "859b9bd067475fd4f00f5ebd291831e278dc42b13f044e2dedd78da70e48ecd7",
+  "init_checkpoint": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital80_remediation_multirate\\digital80_multirate_final.pt",
+  "init_checkpoint_sha256": "e25293d21c32206e78613d066ec825596772761392dd3244d5167d22eed0ff74",
+  "dataset": {
+    "init_checkpoint": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital80_remediation_multirate\\digital80_multirate_final.pt",
+    "init_checkpoint_sha256": "e25293d21c32206e78613d066ec825596772761392dd3244d5167d22eed0ff74",
+    "syn_train_npz": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital80_remediation\\dataset\\train_frames.npz",
+    "syn_train_npz_sha256": "1d34b2582f0389371b4f8dbb1e579b6220f3f17339f11bb08b24aa233e14892e",
+    "syn_train_frames": 169650,
+    "syn_val_npz": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\digital80_remediation\\dataset\\val_frames.npz",
+    "syn_val_npz_sha256": "955b631998c81a0231c18cf43002a162a1a4f9fe83ceb5826de9265e949a4140",
+    "syn_val_frames": 5304,
+    "rml_hdf5": "E:\\datasets\\GOLD_XYZ_OSC.0001_1024.hdf5",
+    "rml_manifest": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\results\\qam85_iq\\manifest\\split_all13.npz",
+    "rml_manifest_sha256": "4998e8457d03cadddd6ae822b50b17283ce60d05d6a8bae6d013ce3dc988c1b9",
+    "rml_train_frames": 20020,
+    "rml_val_frames": 2860,
+    "rml_train_snrs": [
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      22.0,
+      24.0,
+      26.0,
+      28.0,
+      30.0
+    ],
+    "rml_val_snrs": [
+      10.0,
+      12.0,
+      14.0,
+      16.0,
+      18.0,
+      20.0,
+      22.0,
+      24.0,
+      26.0,
+      28.0,
+      30.0
+    ],
+    "class_order": [
+      "4ASK",
+      "8ASK",
+      "BPSK",
+      "QPSK",
+      "8PSK",
+      "16QAM",
+      "32QAM",
+      "64QAM",
+      "128QAM",
+      "AM-DSB-WC",
+      "FM",
+      "GMSK",
+      "OQPSK"
+    ],
+    "qam_gate_config_sha256": "859b9bd067475fd4f00f5ebd291831e278dc42b13f044e2dedd78da70e48ecd7",
+    "test_split_read": false
+  },
+  "train_manifest_path": "results\\digital80_remediation\\dataset\\train_manifest.json",
+  "generator_sources": {
+    "config.py": "c2ae8622613c689bcb5d19fde1e35a12fc90e1e41f27cfe484e8423ccee1b9eb",
+    "framing.py": "210518f24aad3fa5469154819ab14f7f8a5ca8ef7416323d6828fbc586a37641",
+    "generator.py": "ee9c99750845653557283fbb40911f0ea03d11b126c5ed5fbb4633b9f61e7464",
+    "io.py": "9b170808384f359106eb5aa5f7ced6d363dbac277826aa8aaa53b1f4099cccab",
+    "metrics.py": "b4c715488317b56597638c59edac26ca208c2afa3d00b40b08995af0bbf88503"
+  },
+  "files": [
+    {
+      "name": "digital80_candidate_config.json",
+      "size_bytes": 11998,
+      "sha256": "7f4a43f0368744f2e46632505cfe771bdbf6cefa37ff7c02dd70533128ece023"
+    },
+    {
+      "name": "digital_dual_domain_final.pt",
+      "size_bytes": 11680535,
+      "sha256": "fd8885d4c6f4ef6e708c45144222d74c6a78a9ebc1baa060ff6295267944077f"
+    },
+    {
+      "name": "qam_gate_config.json",
+      "size_bytes": 3080,
+      "sha256": "859b9bd067475fd4f00f5ebd291831e278dc42b13f044e2dedd78da70e48ecd7"
+    }
+  ],
+  "dependencies": {
+    "python": "3.11",
+    "torch": ">=2.0",
+    "numpy": ">=1.24,<2.0",
+    "scipy": ">=1.10",
+    "note": "CPU 推理只需 torch/numpy/scipy 与本仓库 src/；QAM 幅度分支复用项目既有 qam_amplitude/qam_hybrid_85 模块。"
+  },
+  "inference_entry": "python scripts/digital80_candidate_entry.py --model-dir C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain --device cpu --frontend raw --require-manifest --check  # 或 import build_entry: scripts/digital80_candidate_entry.py::build_entry(model_path=r'C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain\\digital_dual_domain_final.pt')",
+  "reproduce_commands": {
+    "train": "python scripts/train_digital_dual_domain.py --tag dual_domain_v1 --epochs 14 --lr 4e-4 --min-lr 2e-5 --warmup-epochs 0 --syn-per-epoch 26000 --rml-per-batch 224 --anchor-weight 2.0 --rml-ce-scale 1.0 --l2sp 0 --patience-after-pass 3 --margin 0.02 --seed 20261207 --results-dir results/digital_dual_domain/v1 --model-dir models\\digital_dual_domain",
+    "freeze": "python scripts/freeze_digital_dual_domain.py --checkpoint C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain\\checkpoints\\digital_dual_domain_e13.pt --tag dual_domain_v1",
+    "adapter_check": "python scripts/digital80_candidate_entry.py --model-dir C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain --device cpu --frontend raw --require-manifest --check --out results/digital_dual_domain/adapter_entry_check.json",
+    "rml_val_gated": "python scripts/evaluate_digital80_rml_regression.py --candidate-dir C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain --out-dir results/digital_dual_domain/rml_val --device cpu --skip-baseline --skip-adaptive",
+    "dual_entry_eval": "python scripts/evaluate_digital_dual_domain.py --model-dir C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain --out-dir results/digital_dual_domain/entry_eval --device cpu",
+    "dev_grid_gated": "python scripts/evaluate_digital80_remediation.py --candidate-dir C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain --out-dir results/digital_dual_domain/dev_eval --device cpu --skip-baseline --skip-adaptive --skip-oracle-same-window --skip-continuous-oracle --also-iq-only",
+    "lowrate_slice_gated": "python scripts/evaluate_digital80_lowrate_slice.py --candidate-dir C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain --out-dir results/digital_dual_domain/slices --device cpu"
+  },
+  "scope_note": "只写 models/digital_dual_domain 与 results/digital_dual_domain；不覆盖旧模型/旧结果，不构建发布包；RadioML test / 终验向量 / 实采从未读取。"
+}

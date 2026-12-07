@@ -1,0 +1,528 @@
+{
+  "schema": "digital_dual_domain.train.v1",
+  "created_at": "2026-12-07T09:36:33+08:00",
+  "tag": "dual_domain_v1",
+  "checkpoint_path": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital_dual_domain\\checkpoints\\digital_dual_domain_e13.pt",
+  "checkpoint_sha256": "fd8885d4c6f4ef6e708c45144222d74c6a78a9ebc1baa060ff6295267944077f",
+  "best_epoch": 13,
+  "best_dual_score": 0.8947552447552447,
+  "rml_val_metrics": {
+    "n": 2860,
+    "overall_accuracy": 0.8947552447552447,
+    "digital_n": 2420,
+    "digital_accuracy": 0.8756198347107438,
+    "analog_n": 440,
+    "analog_accuracy": 1.0,
+    "root_accuracy": 1.0,
+    "per_class": {
+      "4ASK": {
+        "n": 220,
+        "correct": 219,
+        "accuracy": 0.9954545454545455
+      },
+      "8ASK": {
+        "n": 220,
+        "correct": 218,
+        "accuracy": 0.990909090909091
+      },
+      "BPSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "QPSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "8PSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "16QAM": {
+        "n": 220,
+        "correct": 143,
+        "accuracy": 0.65
+      },
+      "32QAM": {
+        "n": 220,
+        "correct": 213,
+        "accuracy": 0.9681818181818181
+      },
+      "64QAM": {
+        "n": 220,
+        "correct": 149,
+        "accuracy": 0.6772727272727272
+      },
+      "128QAM": {
+        "n": 220,
+        "correct": 77,
+        "accuracy": 0.35
+      },
+      "AM-DSB-WC": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "FM": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "GMSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "OQPSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      }
+    },
+    "slices": {
+      "high_snr_20_30": {
+        "n": 1555,
+        "accuracy": 0.8996784565916399
+      }
+    }
+  },
+  "rml_val_metrics_q15": {
+    "n": 2860,
+    "overall_accuracy": 0.8947552447552447,
+    "digital_n": 2420,
+    "digital_accuracy": 0.8756198347107438,
+    "analog_n": 440,
+    "analog_accuracy": 1.0,
+    "root_accuracy": 1.0,
+    "per_class": {
+      "4ASK": {
+        "n": 220,
+        "correct": 219,
+        "accuracy": 0.9954545454545455
+      },
+      "8ASK": {
+        "n": 220,
+        "correct": 218,
+        "accuracy": 0.990909090909091
+      },
+      "BPSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "QPSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "8PSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "16QAM": {
+        "n": 220,
+        "correct": 143,
+        "accuracy": 0.65
+      },
+      "32QAM": {
+        "n": 220,
+        "correct": 213,
+        "accuracy": 0.9681818181818181
+      },
+      "64QAM": {
+        "n": 220,
+        "correct": 149,
+        "accuracy": 0.6772727272727272
+      },
+      "128QAM": {
+        "n": 220,
+        "correct": 77,
+        "accuracy": 0.35
+      },
+      "AM-DSB-WC": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "FM": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "GMSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      },
+      "OQPSK": {
+        "n": 220,
+        "correct": 220,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "multirate_val_metrics": {
+    "n": 5304,
+    "overall_accuracy": 0.9404223227752639,
+    "digital_n": 4488,
+    "digital_accuracy": 0.9295900178253119,
+    "analog_n": 816,
+    "analog_accuracy": 1.0,
+    "root_accuracy": 1.0,
+    "per_class": {
+      "4ASK": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      },
+      "8ASK": {
+        "n": 408,
+        "correct": 407,
+        "accuracy": 0.9975490196078431
+      },
+      "BPSK": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      },
+      "QPSK": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      },
+      "8PSK": {
+        "n": 408,
+        "correct": 407,
+        "accuracy": 0.9975490196078431
+      },
+      "16QAM": {
+        "n": 408,
+        "correct": 395,
+        "accuracy": 0.9681372549019608
+      },
+      "32QAM": {
+        "n": 408,
+        "correct": 366,
+        "accuracy": 0.8970588235294118
+      },
+      "64QAM": {
+        "n": 408,
+        "correct": 289,
+        "accuracy": 0.7083333333333334
+      },
+      "128QAM": {
+        "n": 408,
+        "correct": 268,
+        "accuracy": 0.6568627450980392
+      },
+      "AM-DSB-WC": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      },
+      "FM": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      },
+      "GMSK": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      },
+      "OQPSK": {
+        "n": 408,
+        "correct": 408,
+        "accuracy": 1.0
+      }
+    },
+    "slices": {
+      "lowrate_slice": {
+        "n": 624,
+        "accuracy": 0.9391025641025641
+      },
+      "qam_all": {
+        "n": 1632,
+        "accuracy": 0.8075980392156863
+      }
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "lr": 0.00042,
+      "elapsed_s": 115.15938758850098,
+      "train_loss": 1.2545796914415046,
+      "rml_overall": 0.7405594405594406,
+      "rml_digital": 0.6933884297520662,
+      "rml_analog": 1.0,
+      "rml_q15_overall": 0.7405594405594406,
+      "mr_overall": 0.9251508295625943,
+      "mr_digital": 0.9117647058823529,
+      "mr_analog": 0.9987745098039216,
+      "mr_lowrate_slice": 0.9391025641025641,
+      "dual_score": 0.7405594405594406,
+      "passed_both": false
+    },
+    {
+      "epoch": 2,
+      "lr": 0.0004149855824363647,
+      "elapsed_s": 197.2616994380951,
+      "train_loss": 0.5993916667424716,
+      "rml_overall": 0.7465034965034965,
+      "rml_digital": 0.7004132231404959,
+      "rml_analog": 1.0,
+      "rml_q15_overall": 0.7468531468531469,
+      "mr_overall": 0.9204374057315233,
+      "mr_digital": 0.9059714795008913,
+      "mr_analog": 1.0,
+      "mr_lowrate_slice": 0.9342948717948718,
+      "dual_score": 0.7465034965034965,
+      "passed_both": false
+    },
+    {
+      "epoch": 3,
+      "lr": 0.0004001937735804838,
+      "elapsed_s": 272.29335021972656,
+      "train_loss": 0.5936941799226698,
+      "rml_overall": 0.759090909090909,
+      "rml_digital": 0.7152892561983472,
+      "rml_analog": 1.0,
+      "rml_q15_overall": 0.759090909090909,
+      "mr_overall": 0.9230769230769231,
+      "mr_digital": 0.9090909090909091,
+      "mr_analog": 1.0,
+      "mr_lowrate_slice": 0.9326923076923077,
+      "dual_score": 0.759090909090909,
+      "passed_both": false
+    },
+    {
+      "epoch": 4,
+      "lr": 0.000376366296493606,
+      "elapsed_s": 342.6293041706085,
+      "train_loss": 0.5297154096456674,
+      "rml_overall": 0.7555944055944056,
+      "rml_digital": 0.7123966942148761,
+      "rml_analog": 0.9931818181818182,
+      "rml_q15_overall": 0.7552447552447552,
+      "mr_overall": 0.9249622926093515,
+      "mr_digital": 0.911319073083779,
+      "mr_analog": 1.0,
+      "mr_lowrate_slice": 0.9086538461538461,
+      "dual_score": 0.7555944055944056,
+      "passed_both": false
+    },
+    {
+      "epoch": 5,
+      "lr": 0.00034469796037174674,
+      "elapsed_s": 411.29536032676697,
+      "train_loss": 0.5317878932743282,
+      "rml_overall": 0.8041958041958042,
+      "rml_digital": 0.7690082644628099,
+      "rml_analog": 0.9977272727272727,
+      "rml_q15_overall": 0.8041958041958042,
+      "mr_overall": 0.9372171945701357,
+      "mr_digital": 0.9258021390374331,
+      "mr_analog": 1.0,
+      "mr_lowrate_slice": 0.9246794871794872,
+      "dual_score": 0.8041958041958042,
+      "passed_both": false
+    },
+    {
+      "epoch": 6,
+      "lr": 0.00030677674782351164,
+      "elapsed_s": 488.15314960479736,
+      "train_loss": 0.48362356162333225,
+      "rml_overall": 0.8216783216783217,
+      "rml_digital": 0.7892561983471075,
+      "rml_analog": 1.0,
+      "rml_q15_overall": 0.8216783216783217,
+      "mr_overall": 0.9394796380090498,
+      "mr_digital": 0.928475935828877,
+      "mr_analog": 1.0,
+      "mr_lowrate_slice": 0.9342948717948718,
+      "dual_score": 0.8216783216783217,
+      "passed_both": true
+    },
+    {
+      "epoch": 7,
+      "lr": 0.0002645041867912629,
+      "elapsed_s": 567.7293422222137,
+      "train_loss": 0.4704333196629535,
+      "rml_overall": 0.8545454545454545,
+      "rml_digital": 0.828099173553719,
+      "rml_analog": 1.0,
+      "rml_q15_overall": 0.8545454545454545,
+      "mr_overall": 0.9279788838612368,
+      "mr_digital": 0.9148841354723708,
+      "mr_analog": 1.0,
+      "mr_lowrate_slice": 0.9326923076923077,
+      "dual_score": 0.8545454545454545,
+      "passed_both": true
+    },
+    {
+      "epoch": 8,
+      "lr": 0.00022,
+      "elapsed_s": 686.2356116771698,
+      "train_loss": 0.45711504561560495,
+      "rml_overall": 0.8699300699300699,
+      "rml_digital": 0.8462809917355372,
+      "rml_analog": 1.0,
+      "rml_q15_overall": 0.8699300699300699,
+      "mr_overall": 0.9360859728506787,
+      "mr_digital": 0.9244652406417112,
+      "mr_analog": 1.0,
+      "mr_lowrate_slice": 0.9358974358974359,
+      "dual_score": 0.8699300699300699,
+      "passed_both": true
+    },
+    {
+      "epoch": 9,
+      "lr": 0.00017549581320873715,
+      "elapsed_s": 754.8873345851898,
+      "train_loss": 0.4186671068380167,
+      "rml_overall": 0.8727272727272727,
+      "rml_digital": 0.8495867768595041,
+      "rml_analog": 1.0,
+      "rml_q15_overall": 0.8727272727272727,
+      "mr_overall": 0.9394796380090498,
+      "mr_digital": 0.928475935828877,
+      "mr_analog": 1.0,
+      "mr_lowrate_slice": 0.9342948717948718,
+      "dual_score": 0.8727272727272727,
+      "passed_both": true
+    },
+    {
+      "epoch": 10,
+      "lr": 0.0001332232521764884,
+      "elapsed_s": 846.4360780715942,
+      "train_loss": 0.4067893601380862,
+      "rml_overall": 0.8744755244755245,
+      "rml_digital": 0.8516528925619835,
+      "rml_analog": 1.0,
+      "rml_q15_overall": 0.8741258741258742,
+      "mr_overall": 0.9287330316742082,
+      "mr_digital": 0.9157754010695187,
+      "mr_analog": 1.0,
+      "mr_lowrate_slice": 0.9407051282051282,
+      "dual_score": 0.8744755244755245,
+      "passed_both": true
+    },
+    {
+      "epoch": 11,
+      "lr": 9.53020396282533e-05,
+      "elapsed_s": 914.5493452548981,
+      "train_loss": 0.38925488145796805,
+      "rml_overall": 0.8783216783216783,
+      "rml_digital": 0.856198347107438,
+      "rml_analog": 1.0,
+      "rml_q15_overall": 0.8783216783216783,
+      "mr_overall": 0.9417420814479638,
+      "mr_digital": 0.9311497326203209,
+      "mr_analog": 1.0,
+      "mr_lowrate_slice": 0.9391025641025641,
+      "dual_score": 0.8783216783216783,
+      "passed_both": true
+    },
+    {
+      "epoch": 12,
+      "lr": 6.363370350639407e-05,
+      "elapsed_s": 980.0467624664307,
+      "train_loss": 0.3873542485001323,
+      "rml_overall": 0.8800699300699301,
+      "rml_digital": 0.8582644628099173,
+      "rml_analog": 1.0,
+      "rml_q15_overall": 0.8804195804195805,
+      "mr_overall": 0.9309954751131222,
+      "mr_digital": 0.9184491978609626,
+      "mr_analog": 1.0,
+      "mr_lowrate_slice": 0.9391025641025641,
+      "dual_score": 0.8800699300699301,
+      "passed_both": true
+    },
+    {
+      "epoch": 13,
+      "lr": 3.98062264195162e-05,
+      "elapsed_s": 1060.2556643486023,
+      "train_loss": 0.37537038490012453,
+      "rml_overall": 0.8947552447552447,
+      "rml_digital": 0.8756198347107438,
+      "rml_analog": 1.0,
+      "rml_q15_overall": 0.8947552447552447,
+      "mr_overall": 0.9404223227752639,
+      "mr_digital": 0.9295900178253119,
+      "mr_analog": 1.0,
+      "mr_lowrate_slice": 0.9391025641025641,
+      "dual_score": 0.8947552447552447,
+      "passed_both": true
+    },
+    {
+      "epoch": 14,
+      "lr": 2.5014417563635278e-05,
+      "elapsed_s": 1132.5075678825378,
+      "train_loss": 0.37045014526817827,
+      "rml_overall": 0.8905594405594406,
+      "rml_digital": 0.8706611570247934,
+      "rml_analog": 1.0,
+      "rml_q15_overall": 0.8902097902097902,
+      "mr_overall": 0.9351432880844646,
+      "mr_digital": 0.9233511586452763,
+      "mr_analog": 1.0,
+      "mr_lowrate_slice": 0.9342948717948718,
+      "dual_score": 0.8905594405594406,
+      "passed_both": true
+    }
+  ],
+  "train_config": {
+    "tag": "dual_domain_v1",
+    "seed": 20261207,
+    "epochs": 14,
+    "batch_size": 512,
+    "domain_split": "每批 50% RML + 50% 合成",
+    "syn_per_epoch": 26000,
+    "syn_weight_policy": "rho<0.10→3x, 0.10-0.13→2x; QAM16/32/64/128 → 1.2/1.5/2.0/2.5",
+    "lr": 0.0004,
+    "min_lr": 2e-05,
+    "weight_decay": 0.0001,
+    "label_smoothing": 0.0,
+    "grad_clip": 5.0,
+    "warmup_epochs": 0.0,
+    "anchor_weight": 2.0,
+    "rml_per_batch": 224,
+    "rml_ce_scale": 1.0,
+    "l2sp": 0.0,
+    "bn_running_stats_frozen": true,
+    "patience_after_pass": 3,
+    "target": 0.8,
+    "margin": 0.02,
+    "amp": true,
+    "device": "cuda",
+    "loss_weights": {
+      "flat": 0.6,
+      "root": 0.5,
+      "family": 0.8,
+      "leaf": 1.0,
+      "analog": 0.3
+    },
+    "selection_score": "min(RML val overall IQ-only, 合成 val overall IQ-only)；同分看合成低速率切片",
+    "init_checkpoint": "C:\\Users\\59825\\OneDrive\\python\\modulation_recognition_hoc_svm\\models\\digital80_remediation_multirate\\digital80_multirate_final.pt",
+    "init_checkpoint_sha256": "e25293d21c32206e78613d066ec825596772761392dd3244d5167d22eed0ff74",
+    "norm_stats_mode": "keep_init",
+    "rml_manifest_sha256": "4998e8457d03cadddd6ae822b50b17283ce60d05d6a8bae6d013ce3dc988c1b9",
+    "syn_train_npz_sha256": "1d34b2582f0389371b4f8dbb1e579b6220f3f17339f11bb08b24aa233e14892e",
+    "syn_val_npz_sha256": "955b631998c81a0231c18cf43002a162a1a4f9fe83ceb5826de9265e949a4140"
+  },
+  "environment": {
+    "python": "3.11.7 (tags/v3.11.7:fa7a6f2, Dec  4 2023, 19:24:49) [MSC v.1937 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "torch": "2.6.0+cu124",
+    "cuda": "12.4",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "numpy": "1.26.4"
+  },
+  "num_parameters": 2890080
+}

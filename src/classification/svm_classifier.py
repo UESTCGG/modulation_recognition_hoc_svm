@@ -8,6 +8,8 @@ SVM 分类器封装模块
   - 训练/预测/评估一体化接口
 """
 
+import os
+
 import joblib
 import numpy as np
 from typing import Dict, List, Optional, Tuple, Union
@@ -158,9 +160,12 @@ class SVMClassifier:
                 'gamma': ['scale', 'auto', 0.01, 0.1, 1.0],
             }
 
+        # n_jobs 只影响并行度，不影响数据/网格/CV/seed。默认保持旧行为 -1；
+        # 资源不足时可用 SVM_GRID_N_JOBS 限制 loky worker 数。
+        n_jobs = int(os.environ.get('SVM_GRID_N_JOBS', '-1'))
         if self.verbose:
             print(f"[SVM] 开始 GridSearchCV，参数空间：{param_grid}")
-            print(f"[SVM] 交叉验证折数：{cv_folds}")
+            print(f"[SVM] 交叉验证折数：{cv_folds}, n_jobs={n_jobs}")
 
         # 用 StratifiedKFold 保证各类别比例一致
         cv = StratifiedKFold(
@@ -178,7 +183,7 @@ class SVMClassifier:
             param_grid=param_grid,
             cv=cv,
             scoring='accuracy',
-            n_jobs=-1,
+            n_jobs=n_jobs,
             verbose=1 if self.verbose else 0,
         )
 
